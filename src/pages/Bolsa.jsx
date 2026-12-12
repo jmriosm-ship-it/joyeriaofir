@@ -5,7 +5,8 @@ import './paginas.css'
 import './bolsa.css'
 import { PAGOS, TRANSPORTADORAS } from '../config/site.js'
 import { formatoPrecio, useCatalogo } from '../data/tienda.js'
-import { cambiarLinea, quitarDeBolsa, useBolsa, vaciarBolsa } from '../data/bolsa.js'
+import { cambiarLinea, quitarDeBolsa, vaciarBolsa } from '../data/bolsa.js'
+import { useBolsaPiezas } from '../data/bolsaPiezas.js'
 import { Migas, Vista } from './comunes.jsx'
 
 const LOGOS = import.meta.glob('../assets/{pagos,transportadoras}/*.{svg,png,webp,jpg}', { eager: true, import: 'default' })
@@ -14,21 +15,12 @@ const logoDe = (carpeta, id) => Object.entries(LOGOS).find(([ruta]) => ruta.incl
 const VACIO = { nombre: '', telefono: '', ciudad: '', direccion: '', transportadora: '', pago: '', notas: '' }
 
 export default function Bolsa() {
-  const { porCat, whatsapp } = useCatalogo()
-  const lineas = useBolsa()
+  const { whatsapp } = useCatalogo()
   const [f, setF] = useState(VACIO)
   const [errores, setErrores] = useState({})
   const [enviado, setEnviado] = useState(false)
 
-  // Líneas de la bolsa con los datos actuales del producto (si ya no existe, no se muestra)
-  const piezas = lineas
-    .map((l) => {
-      const [cat, id] = l.k.split('/')
-      const item = porCat[cat]?.items.find((x) => x.id === id)
-      return item ? { ...l, cat, item } : null
-    })
-    .filter(Boolean)
-  const cuantas = piezas.reduce((s, p) => s + p.n, 0)
+  const { piezas, cuantas, cargando } = useBolsaPiezas()
   const total = piezas.reduce((s, p) => s + (p.item.precio ?? 0) * p.n, 0)
   const sinPrecio = piezas.some((p) => !p.item.precio)
 
@@ -94,6 +86,7 @@ export default function Bolsa() {
 
   const ruta = [{ t: 'Inicio', href: '#top' }, { t: 'Bolsa' }]
 
+  if (piezas.length === 0 && cargando) return <section className="pr bl" aria-busy="true" />
   if (piezas.length === 0) {
     return (
       <section className="pr bl bl-vacia">

@@ -5,7 +5,7 @@ import { BRAND } from '../../config/site.js'
 import Logo from '../ui/Logo.jsx'
 import { Buscador, Favoritos } from '../ui/Paneles.jsx'
 import { useFavoritos } from '../../data/favoritos.js'
-import { useBolsa } from '../../data/bolsa.js'
+import { useBolsaPiezas } from '../../data/bolsaPiezas.js'
 import { NAV_LINKS } from '../../data/catalog.js'
 import { useCatalogo, useTienda } from '../../data/tienda.js'
 
@@ -19,7 +19,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
   const [drawer, setDrawer] = useState(false)
   const [panel, setPanel] = useState(null)
   const nFav = useFavoritos().length
-  const nBolsa = useBolsa().reduce((s, x) => s + x.n, 0)
+  const nBolsa = useBolsaPiezas().cuantas
   const close = () => {
     setOpen(false)
     setDrawer(false)
