@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import '../proposals/categoria.css'
+import '../../pages/paginas.css'
 import './paneles.css'
 import Icon from './Icon.jsx'
 import { Vista } from '../../pages/comunes.jsx'
