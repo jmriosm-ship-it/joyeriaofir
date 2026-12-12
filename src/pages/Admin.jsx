@@ -435,7 +435,8 @@ function Configuracion({ t }) {
         </label>
       </section>
       <section className="adm-sec">
-        <h4>Foto del local</h4>
+        <h4>Foto del local (el arco de «Nosotros»)</h4>
+        <p className="adm-nota">Es la foto que aparece en el arco de la página de inicio. Mientras no subas una, se ve el anillo dorado.</p>
         {c.foto ? (
           <div className="adm-foto adm-foto-local">
             <img src={c.foto} alt="Foto del local" />
