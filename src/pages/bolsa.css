@@ -281,3 +281,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+.bl-opts-pago .bl-opt-in {
+  min-height: 4.2rem;
+  background: #fff;
+}
+.bl-opts-pago .bl-opt-in img {
+  max-height: 3rem;
+  filter: brightness(1.05) contrast(1.08);
+}

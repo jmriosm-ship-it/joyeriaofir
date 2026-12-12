@@ -484,7 +484,8 @@
 }
 .foot-pagos li {
   min-width: 7.5rem;
-  height: 2.6rem;
+  height: 4.6rem;
+  background: #fff;
   padding: 0 1rem;
   display: grid;
   place-items: center;
@@ -494,8 +495,10 @@
   font-weight: 600;
 }
 .foot-pagos img {
-  max-height: 1.6rem;
-  max-width: 7rem;
+  max-height: 3.6rem;
+  max-width: 8rem;
+  object-fit: contain;
+  filter: brightness(1.05) contrast(1.08);
 }
 .footer .foot-cols nav {
   display: block;
