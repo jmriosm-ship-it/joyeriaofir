@@ -55,9 +55,13 @@ function Pieza({ p }) {
 
 export default function Destacadas() {
   const { categorias, porCat } = useCatalogo()
+  // Una pieza por cada categoría (prefiere la que tiene foto)
   const piezas = categorias
-    .flatMap((c) => porCat[c.id].items)
-    .slice(0, 2)
+    .map((c) => {
+      const items = porCat[c.id].items
+      return items.find((x) => x.fotos?.[0]) ?? items[0]
+    })
+    .filter(Boolean)
     .map((x) => ({
       id: x.categoria,
       pid: x.id,
