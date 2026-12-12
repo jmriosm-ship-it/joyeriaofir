@@ -26,3 +26,11 @@ export const PAGOS = [
   { id: 'davivienda', nombre: 'Davivienda', fondo: '#d6001c', tinta: '#ffffff' },
   { id: 'crediservir', nombre: 'Crediservir', fondo: '#ffffff', tinta: '#1f1a14' },
 ]
+
+// Transportadoras entre las que elige el cliente al pedir.
+// Los logos están en src/assets/transportadoras/<id>.png; si falta uno se muestra el nombre.
+export const TRANSPORTADORAS = [
+  { id: 'servientrega', nombre: 'Servientrega' },
+  { id: 'coordinadora', nombre: 'Coordinadora' },
+  { id: 'interrapidisimo', nombre: 'Interrapidísimo' },
+]

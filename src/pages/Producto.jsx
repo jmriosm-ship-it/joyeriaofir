@@ -7,6 +7,7 @@ import useInView from '../hooks/useInView.js'
 import { SERVICIOS } from '../data/catalog.js'
 import { formatoPrecio, useCatalogo } from '../data/tienda.js'
 import { Corazon } from '../components/ui/Paneles.jsx'
+import { agregarABolsa, enBolsa } from '../data/bolsa.js'
 import { Doble, Migas, Vista } from './comunes.jsx'
 
 // Guía de medidas por categoría (provisional: ajustar con las medidas reales)
@@ -141,6 +142,7 @@ export default function Producto({ cat, id }) {
   const i = data ? data.items.findIndex((x) => x.id === id) : -1
   const [vista, setVista] = useState(0)
   const [guia, setGuia] = useState(false)
+  const [agregada, setAgregada] = useState(false)
 
   if (i < 0) {
     return (
@@ -155,7 +157,6 @@ export default function Producto({ cat, id }) {
   const a = data.items[i]
   const med = data.medida
   const g = GUIAS[cat] ?? GUIA_GENERAL
-  const href = (verbo) => wa(`Hola, ${verbo} ${a.nombre} (${a.metal}). ¿Está disponible?`)
   const ruta = [
     { t: 'Inicio', href: '#top' },
     { t: 'Colecciones', href: '#colecciones' },
@@ -219,14 +220,35 @@ export default function Producto({ cat, id }) {
           </details>
 
           <div className="pp-buy">
-            <a className="pp-cta pp-cta-alt" href={href('quiero agregar al carrito')} target="_blank" rel="noopener noreferrer">
-              <span>Agregar al carrito</span>
-              <span aria-hidden="true">+</span>
-            </a>
-            <a className="pp-cta" href={href('quiero comprar')} target="_blank" rel="noopener noreferrer">
+            {agregada ? (
+              <a className="pp-cta pp-cta-alt" href="#/bolsa">
+                <span>Agregada · Ver bolsa</span>
+                <span aria-hidden="true">✓</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="pp-cta pp-cta-alt"
+                onClick={() => {
+                  agregarABolsa(cat, a.id)
+                  setAgregada(true)
+                }}
+              >
+                <span>Agregar al carrito</span>
+                <span aria-hidden="true">+</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="pp-cta"
+              onClick={() => {
+                if (!enBolsa(cat, a.id)) agregarABolsa(cat, a.id)
+                location.hash = '#/bolsa'
+              }}
+            >
               <span>Comprar ahora</span>
               <span aria-hidden="true">→</span>
-            </a>
+            </button>
           </div>
 
           <div className="pp-box">

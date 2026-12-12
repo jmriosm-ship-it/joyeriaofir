@@ -16,6 +16,7 @@ import Footer from './components/sections/Footer.jsx'
 import Categoria from './pages/Categoria.jsx'
 import Producto from './pages/Producto.jsx'
 import Legal from './pages/Legal.jsx'
+import Bolsa from './pages/Bolsa.jsx'
 
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 
@@ -62,6 +63,8 @@ export default function App() {
         )}
         {r.cat === 'legal' ? (
           <Legal id={r.id} />
+        ) : r.cat === 'bolsa' ? (
+          <Bolsa />
         ) : (
           <>
             {r.view === 'cat' && <Categoria key={r.cat} cat={r.cat} />}

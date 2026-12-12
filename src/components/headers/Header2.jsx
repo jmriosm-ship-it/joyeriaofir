@@ -5,6 +5,7 @@ import { BRAND } from '../../config/site.js'
 import Logo from '../ui/Logo.jsx'
 import { Buscador, Favoritos } from '../ui/Paneles.jsx'
 import { useFavoritos } from '../../data/favoritos.js'
+import { useBolsa } from '../../data/bolsa.js'
 import { NAV_LINKS } from '../../data/catalog.js'
 import { useCatalogo, useTienda } from '../../data/tienda.js'
 
@@ -18,6 +19,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
   const [drawer, setDrawer] = useState(false)
   const [panel, setPanel] = useState(null)
   const nFav = useFavoritos().length
+  const nBolsa = useBolsa().reduce((s, x) => s + x.n, 0)
   const close = () => {
     setOpen(false)
     setDrawer(false)
@@ -66,8 +68,9 @@ export default function Header2({ startOpen = false, sticky = false }) {
             <Icon name="heart" />
             {nFav > 0 && <span className="fav-cuenta" aria-hidden="true">{nFav}</span>}
           </button>
-          <button className="icon-btn" aria-label="Bolsa">
+          <button className="icon-btn ico-badge" aria-label={`Bolsa${nBolsa ? `, ${nBolsa}` : ''}`} onClick={() => { location.hash = '#/bolsa' }}>
             <Icon name="bag" />
+            {nBolsa > 0 && <span className="fav-cuenta" aria-hidden="true">{nBolsa}</span>}
           </button>
         </div>
       </div>
