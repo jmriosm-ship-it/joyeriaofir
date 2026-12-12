@@ -6,6 +6,7 @@ import './paginas.css'
 import useInView from '../hooks/useInView.js'
 import { SERVICIOS } from '../data/catalog.js'
 import { formatoPrecio, useCatalogo } from '../data/tienda.js'
+import { Corazon } from '../components/ui/Paneles.jsx'
 import { Doble, Migas, Vista } from './comunes.jsx'
 
 // Guía de medidas por categoría (provisional: ajustar con las medidas reales)
@@ -176,6 +177,7 @@ export default function Producto({ cat, id }) {
                 {vista ? 'Ver pieza' : 'Ver puesta'}
               </span>
             </button>
+            <Corazon cat={cat} id={a.id} className="corazon-ficha" />
             <span className="ca3-count">
               {String(i + 1).padStart(2, '0')} / {String(data.items.length).padStart(2, '0')}
             </span>

@@ -4,10 +4,12 @@ import { LOCAL } from '../config/site.js'
 
 export const ACTUALIZADO = '7 de diciembre de 2026'
 
+// Los datos del negocio vienen del panel (Configuración); si no hay, los de src/config/site.js.
+export const crearLegales = (LOCAL) => {
 const quien = `Joyería Ofir, NIT ${LOCAL.nit}, con domicilio en ${LOCAL.direccion}, ${LOCAL.ciudad}, Colombia`
 const contacto = `Correo: ${LOCAL.correo}. WhatsApp: ${LOCAL.telefono}. Dirección: ${LOCAL.direccion}, ${LOCAL.ciudad}.`
 
-export const LEGALES = [
+  return [
   {
     id: 'privacidad',
     titulo: 'Política de privacidad y tratamiento de datos',
@@ -99,4 +101,8 @@ export const LEGALES = [
       ['Reportes', [`Si crees que algún contenido afecta tus derechos, escríbenos a ${LOCAL.correo} y lo revisaremos.`]],
     ],
   },
-]
+  ]
+}
+
+export const LEGALES = crearLegales(LOCAL)
+

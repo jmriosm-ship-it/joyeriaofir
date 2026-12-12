@@ -3,6 +3,8 @@ import Icon from '../ui/Icon.jsx'
 import Piece from '../art/Piece.jsx'
 import { BRAND } from '../../config/site.js'
 import Logo from '../ui/Logo.jsx'
+import { Buscador, Favoritos } from '../ui/Paneles.jsx'
+import { useFavoritos } from '../../data/favoritos.js'
 import { NAV_LINKS } from '../../data/catalog.js'
 import { useCatalogo, useTienda } from '../../data/tienda.js'
 
@@ -14,6 +16,8 @@ export default function Header2({ startOpen = false, sticky = false }) {
   const enlaces = NAV_LINKS.filter((l) => l.href !== '#colecciones' && (l.href !== '#piezas' || hayPiezas))
   const [open, setOpen] = useState(startOpen)
   const [drawer, setDrawer] = useState(false)
+  const [panel, setPanel] = useState(null)
+  const nFav = useFavoritos().length
   const close = () => {
     setOpen(false)
     setDrawer(false)
@@ -53,11 +57,12 @@ export default function Header2({ startOpen = false, sticky = false }) {
         </a>
 
         <div className="utils">
-          <button className="icon-btn" aria-label="Buscar">
+          <button className="icon-btn" aria-label="Buscar" onClick={() => setPanel('buscar')}>
             <Icon name="search" />
           </button>
-          <button className="icon-btn h2-heart" aria-label="Favoritos">
+          <button className="icon-btn h2-heart ico-badge" aria-label={`Favoritos${nFav ? `, ${nFav}` : ''}`} onClick={() => setPanel('favoritos')}>
             <Icon name="heart" />
+            {nFav > 0 && <span className="fav-cuenta" aria-hidden="true">{nFav}</span>}
           </button>
           <button className="icon-btn" aria-label="Bolsa">
             <Icon name="bag" />
@@ -104,6 +109,8 @@ export default function Header2({ startOpen = false, sticky = false }) {
           ))}
         </div>
       </nav>
+      <Buscador abierto={panel === 'buscar'} onCerrar={() => setPanel(null)} />
+      <Favoritos abierto={panel === 'favoritos'} onCerrar={() => setPanel(null)} />
     </header>
   )
 }

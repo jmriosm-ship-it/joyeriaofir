@@ -6,6 +6,7 @@ import './paginas.css'
 import useInView from '../hooks/useInView.js'
 import { formatoPrecio, useCatalogo } from '../data/tienda.js'
 import { Doble, Migas } from './comunes.jsx'
+import { Corazon } from '../components/ui/Paneles.jsx'
 
 export default function Categoria({ cat }) {
   const ref = useInView()
@@ -58,7 +59,7 @@ export default function Categoria({ cat }) {
       </div>
       <ul className="ca1-grid" key={f}>
         {lista.map((a, i) => (
-          <li key={a.id} style={{ '--d': `${i * 90}ms` }}>
+          <li key={a.id} style={{ '--d': `${i * 90}ms`, position: 'relative' }}>
             <a href={`#/${cat}/${a.id}`} className="ca1-card">
               <span className="ca1-media">
                 <Doble item={a} kind={cat} />
@@ -70,6 +71,7 @@ export default function Categoria({ cat }) {
                 {a.precio ? ` · ${formatoPrecio(a.precio)}` : ''}
               </span>
             </a>
+            <Corazon cat={cat} id={a.id} className="corazon-card" />
           </li>
         ))}
       </ul>

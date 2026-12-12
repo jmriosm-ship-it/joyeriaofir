@@ -1,8 +1,10 @@
 import './legal.css'
-import { ACTUALIZADO, LEGALES } from '../data/legal.js'
+import { ACTUALIZADO, crearLegales } from '../data/legal.js'
+import { useCatalogo } from '../data/tienda.js'
 import { Migas } from './comunes.jsx'
 
 export default function Legal({ id }) {
+  const LEGALES = crearLegales(useCatalogo().local)
   const doc = LEGALES.find((d) => d.id === id) ?? LEGALES[0]
   return (
     <article className="legal">
