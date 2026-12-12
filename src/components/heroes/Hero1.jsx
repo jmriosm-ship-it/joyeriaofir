@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import Logo from '../ui/Logo.jsx'
 import Words from './Words.jsx'
+import { useCatalogo } from '../../data/tienda.js'
 
 // Portada 1 · Escaparate: la joya sola arriba y el titular en una línea gigante, todo centrado.
 // Animación: entrada escalonada, el anillo flota, un destello recorre el halo y todo sigue al mouse con suavidad.
 export default function Hero1() {
   const ref = useRef(null)
+  const hay = useCatalogo().categorias.length > 0
 
   const mover = (e) => {
     const el = ref.current
@@ -36,8 +38,8 @@ export default function Hero1() {
         Anillos, aretes, collares, pulseras y relojes en oro y plata, pensados para los momentos que quieres guardar.
       </p>
       <div className="hv-actions hv-fade" style={{ '--d': '1050ms' }}>
-        <a className="btn-gold" href="#colecciones">
-          Ver colecciones
+        <a className="btn-gold" href={hay ? '#colecciones' : '#regalos'}>
+          {hay ? 'Ver colecciones' : 'Conócenos'}
         </a>
         <a className="link-gold" href="#regalos">
           Regalar una joya

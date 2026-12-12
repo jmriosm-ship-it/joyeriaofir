@@ -10,6 +10,8 @@ export default function Colecciones() {
   const COLECCIONES = useCatalogo().categorias
   const [elegido, setActivo] = useState(null)
   const activo = elegido ?? COLECCIONES[0]?.id
+  const foto = COLECCIONES.find((c) => c.id === activo)?.foto
+  if (COLECCIONES.length === 0) return null
   return (
     <section className="pr c3" id="colecciones" ref={ref}>
       <div className="pr-head">
@@ -31,9 +33,9 @@ export default function Colecciones() {
           ))}
         </ul>
         <div className="c3-view" aria-hidden="true">
-          <div className="arch c3-arch">
+          <div className={`arch c3-arch ${foto ? 'c3-foto' : ''}`}>
             <div key={activo} className="c3-swap">
-              <Piece kind={activo} />
+              {foto ? <img src={foto} alt="" /> : <Piece kind={activo} />}
             </div>
           </div>
         </div>

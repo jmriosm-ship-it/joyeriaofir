@@ -9,7 +9,6 @@ import {
   guardarCategorias,
   guardarConfig,
   guardarProducto,
-  importarEjemplo,
   nuevoId,
   restablecerDemo,
   subirFoto,
@@ -58,6 +57,7 @@ function Productos({ t }) {
     setMsg(null)
   }
   const nuevo = () => {
+    if (categorias.length === 0) return setMsg({ tipo: 'error', t: 'Primero crea una categoría en la pestaña Categorías.' })
     const p = { id: null, categoria: categorias[0]?.id ?? '', nombre: '', tipo: '', metal: 'Oro 18k', nota: '', precio: null, visible: true, orden: productos.length, fotos: [] }
     setSel('nuevo')
     setOrig(p)
@@ -277,7 +277,7 @@ function Productos({ t }) {
         <div className="adm-col adm-centro">
           <p className="adm-eyebrow">Productos</p>
           <h1 className="adm-h1">Elige un producto o crea uno nuevo</h1>
-          <p className="adm-nota">Aquí cambias las fotos, el precio, el nombre y si se ve en la página.</p>
+          <p className="adm-nota">{categorias.length === 0 ? 'Primero crea una categoría en la pestaña Categorías (por ejemplo Anillos). Después podrás agregar productos.' : 'Aquí cambias las fotos, el precio, el nombre y si se ve en la página.'}</p>
         </div>
       )}
     </div>
@@ -289,6 +289,18 @@ function Categorias({ t }) {
   const [lista, setLista] = useState(() => t.categorias.map((c) => ({ ...c })))
   const [msg, setMsg] = useState(null)
   const [ocupado, setOcupado] = useState(false)
+  const [subiendo, setSubiendo] = useState(null)
+  const fotoCat = async (i, f) => {
+    if (!f) return
+    setSubiendo(i)
+    try {
+      const url = await subirFoto(f)
+      setLista((l) => l.map((c, j) => (j === i ? { ...c, foto: url } : c)))
+    } catch (e) {
+      setMsg({ tipo: 'error', t: e.message })
+    }
+    setSubiendo(null)
+  }
   const sucio = !mismo(lista, t.categorias)
   const cuantos = (id) => t.productos.filter((p) => p.categoria === id).length
   const cambia = (i, k, v) => setLista((l) => l.map((c, j) => (j === i ? { ...c, [k]: v } : c)))
@@ -309,7 +321,7 @@ function Categorias({ t }) {
       let id = slug(c.nombre) || 'categoria'
       while (usados.has(id)) id += '-2'
       usados.add(id)
-      return { id, nombre: c.nombre.trim(), texto: c.texto, orden: i, visible: c.visible }
+      return { id, nombre: c.nombre.trim(), texto: c.texto, orden: i, visible: c.visible, ...(c.foto ? { foto: c.foto } : {}) }
     })
     setOcupado(true)
     try {
@@ -326,7 +338,7 @@ function Categorias({ t }) {
     <div className="adm-simple">
       <p className="adm-eyebrow">Catálogo</p>
       <h1 className="adm-h1">Categorías</h1>
-      <p className="adm-nota">Cambia el orden con las flechas. Una categoría oculta no aparece en el menú ni en la página.</p>
+      <p className="adm-nota">{lista.length === 0 ? 'Aún no hay categorías. Crea la primera con «Nueva categoría» (por ejemplo Anillos) y luego agrega productos. ' : ''}Cambia el orden con las flechas. Una categoría oculta no aparece en el menú ni en la página.</p>
       {lista.map((c, i) => (
         <div className="adm-cat" key={c.id ?? `n${i}`}>
           <div className="adm-mover">
@@ -345,6 +357,22 @@ function Categorias({ t }) {
             <span>Descripción</span>
             <input className="adm-in" value={c.texto ?? ''} onChange={(e) => cambia(i, 'texto', e.target.value)} />
           </label>
+          <div className="adm-f adm-f-ancho adm-cat-foto">
+            <span>Foto del arco en la página de inicio (opcional)</span>
+            {c.foto ? (
+              <div className="adm-foto adm-foto-cat">
+                <img src={c.foto} alt="" />
+                <button type="button" aria-label="Quitar foto" onClick={() => cambia(i, 'foto', '')}>
+                  ×
+                </button>
+              </div>
+            ) : (
+              <label className="adm-drop adm-drop-ancho">
+                {subiendo === i ? 'Subiendo…' : '＋ Subir foto'}
+                <input type="file" accept="image/*" hidden onChange={(e) => fotoCat(i, e.target.files[0]).then(() => (e.target.value = ''))} />
+              </label>
+            )}
+          </div>
           <div className="adm-cat-fin">
             <small>{c._nueva ? 'Nueva' : `${cuantos(c.id)} productos`}</small>
             <Interruptor on={c.visible} onChange={(v) => cambia(i, 'visible', v)} etiqueta={`Mostrar ${c.nombre}`} />
@@ -501,7 +529,6 @@ export default function Admin() {
   const t = useTienda()
   const [tab, setTab] = useState('productos')
   const [sesion, setSesion] = useState(MODO === 'demo' ? true : null)
-  const [aviso, setAviso] = useState(null)
 
   useEffect(() => {
     const titulo = document.title
@@ -555,22 +582,6 @@ export default function Admin() {
         </Aviso>
       )}
       {t.error && <Aviso tipo="error">{t.error}</Aviso>}
-      {t.baseVacia && (
-        <Aviso tipo="demo">
-          La base de datos está vacía. Guarda las categorías iniciales para poder editarlas.{' '}
-          <button
-            type="button"
-            onClick={() =>
-              importarEjemplo()
-                .then(() => setAviso('Listo: categorías creadas.'))
-                .catch((e) => setAviso(`No se pudo importar: ${e.message}`))
-            }
-          >
-            Crear categorías iniciales
-          </button>
-        </Aviso>
-      )}
-      {aviso && <Aviso>{aviso}</Aviso>}
 
       <main className="adm-main">
         {t.cargando ? <p className="adm-vacio">Cargando datos…</p> : null}

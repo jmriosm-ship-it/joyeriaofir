@@ -534,3 +534,18 @@
 .foot-legal + .foot-base {
   border-top: 0;
 }
+
+/* Foto de una categoría dentro del arco de Colecciones */
+.c3-arch.c3-foto {
+  display: block;
+  padding: 0;
+}
+.c3-arch.c3-foto .c3-swap,
+.c3-arch.c3-foto img {
+  width: 100%;
+  height: 100%;
+}
+.c3-arch.c3-foto img {
+  object-fit: cover;
+  display: block;
+}

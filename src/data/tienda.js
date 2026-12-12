@@ -3,7 +3,7 @@
 // - Sin ellas funciona en MODO DEMO: se guarda solo en este navegador (localStorage).
 // Si no hay nada guardado, se parte de los datos de ejemplo de catalog.js y site.js.
 import { useMemo, useSyncExternalStore } from 'react'
-import { COLECCIONES, CATEGORIAS } from './catalog.js'
+import { CATEGORIAS } from './catalog.js'
 import { LOCAL, WHATSAPP } from '../config/site.js'
 
 const URL = import.meta.env.VITE_SUPABASE_URL
@@ -28,13 +28,7 @@ export const CONFIG_BASE = {
 }
 
 const semilla = () => ({
-  categorias: COLECCIONES.map((c, i) => ({
-    id: c.id,
-    nombre: c.nombre,
-    texto: CATEGORIAS[c.id]?.texto ?? c.nota,
-    orden: i,
-    visible: true,
-  })),
+  categorias: [],
   productos: [],
   config: { ...CONFIG_BASE },
 })
@@ -80,6 +74,7 @@ export function useCatalogo() {
         {
           nombre: c.nombre,
           texto: c.texto,
+          foto: c.foto || null,
           medida: CATEGORIAS[c.id]?.medida ?? null,
           items: t.productos.filter((p) => p.categoria === c.id && p.visible).sort((a, b) => a.orden - b.orden),
         },

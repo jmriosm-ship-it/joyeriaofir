@@ -37,6 +37,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
         </button>
 
         <nav className="h2-nav" aria-label="Principal">
+          {COLECCIONES.length > 0 && (
           <button
             className={`hlink h2-trigger ${open ? 'is-on' : ''}`}
             aria-expanded={open}
@@ -45,6 +46,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
           >
             Colecciones <Icon name="chevron" />
           </button>
+          )}
           {enlaces.map((l) => (
             <a key={l.href} className="hlink" href={l.href} onMouseEnter={() => setOpen(false)}>
               {l.label}

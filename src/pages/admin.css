@@ -560,3 +560,10 @@ textarea.adm-in {
     transition: none !important;
   }
 }
+
+.adm-cat-foto {
+  align-self: stretch;
+}
+.adm-foto-cat {
+  width: 8rem;
+}
