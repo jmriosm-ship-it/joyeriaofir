@@ -80,7 +80,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
           {COLECCIONES.map((c) => (
             <a key={c.id} className="h2-tile" href={`#/${c.id}`} tabIndex={tab} onClick={close}>
               <span className="h2-tile-art">
-                <Piece kind={c.id} />
+                {c.foto ? <img src={c.foto} alt="" loading="lazy" /> : <Piece kind={c.id} />}
               </span>
               <span className="h2-tile-name">{c.nombre}</span>
               <span className="h2-tile-note">{c.texto}</span>

@@ -28,7 +28,7 @@ function Pieza({ p }) {
           ))}
         </span>
         <div className="pd3-ring">
-          <Piece kind={p.id} />
+          {p.foto ? <img className="pd3-foto" src={p.foto} alt={p.nombre} /> : <Piece kind={p.id} />}
         </div>
         <h2 className="display pd3-title pd-fade" style={{ '--d': '600ms' }}>
           {p.nombre}
@@ -62,6 +62,7 @@ export default function Destacadas() {
       id: x.categoria,
       pid: x.id,
       nombre: x.nombre,
+      foto: x.fotos?.[0],
       texto: x.nota ?? '',
       detalle: [x.metal, x.tipo, x.precio ? formatoPrecio(x.precio) : ''].filter(Boolean),
     }))
