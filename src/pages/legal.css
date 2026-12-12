@@ -1,0 +1,44 @@
+/* Páginas legales: lectura cómoda */
+.legal {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(6rem, 10vw, 8rem) var(--pad) 4rem;
+  line-height: 1.7;
+}
+.legal h1 {
+  margin: 1.2rem 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+}
+.legal h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.legal p,
+.legal ul {
+  margin: 0 0 0.8rem;
+}
+.legal ul {
+  padding-left: 1.2rem;
+}
+.legal-fecha {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.legal-nav a {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.legal-nav a:hover,
+.legal-nav a[aria-current] {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}

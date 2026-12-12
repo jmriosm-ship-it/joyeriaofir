@@ -1,0 +1,115 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(160deg, #fffefb 0%, #f8f1df 50%, #fffdf8 100%);
+}
+.fondo-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.fondo-glow.g1 {
+  width: 56vw;
+  height: 56vw;
+  left: -14vw;
+  top: -18vw;
+  background: radial-gradient(circle, rgba(232, 200, 120, 0.42), transparent 68%);
+  animation: fondo-a 26s ease-in-out infinite alternate;
+}
+.fondo-glow.g2 {
+  width: 48vw;
+  height: 48vw;
+  right: -12vw;
+  top: 28vh;
+  background: radial-gradient(circle, rgba(240, 214, 150, 0.38), transparent 68%);
+  animation: fondo-b 32s ease-in-out infinite alternate;
+}
+.fondo-glow.g3 {
+  width: 52vw;
+  height: 52vw;
+  left: 18vw;
+  bottom: -26vw;
+  background: radial-gradient(circle, rgba(214, 178, 100, 0.3), transparent 68%);
+  animation: fondo-a 38s ease-in-out infinite alternate-reverse;
+}
+.fondo-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .18  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.fondo-veins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fondo-veins path {
+  fill: none;
+  stroke: #c9a456;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.35;
+  filter: blur(0.6px);
+  animation: fondo-vein 18s ease-in-out var(--d, 0s) infinite alternate;
+}
+.fondo-veins path:nth-child(even) {
+  stroke-width: 0.8;
+  opacity: 0.25;
+}
+
+@keyframes fondo-a {
+  to {
+    transform: translate(9vw, 7vh) scale(1.12);
+  }
+}
+@keyframes fondo-b {
+  to {
+    transform: translate(-8vw, -9vh) scale(1.08);
+  }
+}
+@keyframes fondo-vein {
+  from {
+    opacity: 0.12;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.42;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo-glow,
+  .fondo-veins path {
+    animation: none;
+  }
+}
+
+/* Movimiento: el mouse arrastra las luces y el scroll desliza las vetas */
+.fondo-glow {
+  translate: calc(var(--mx, 0) * var(--k, 40px)) calc(var(--my, 0) * var(--k, 40px) + var(--sy, 0) * var(--ks, -0.04px));
+  transition: translate 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fondo-glow.g1 {
+  --k: 70px;
+  --ks: -0.06px;
+}
+.fondo-glow.g2 {
+  --k: -90px;
+  --ks: -0.12px;
+}
+.fondo-glow.g3 {
+  --k: 50px;
+  --ks: -0.2px;
+}
+.fondo-veins {
+  translate: calc(var(--mx, 0) * -22px) calc(var(--sy, 0) * -0.08px + var(--my, 0) * -22px);
+  transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 118%;
+}

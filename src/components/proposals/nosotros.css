@@ -1,0 +1,285 @@
+/* Propuestas de la sección Nosotros */
+.nv1,
+.nv2,
+.nv3 {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 7rem) var(--pad);
+}
+.nv-title {
+  margin: 0 0 1.5rem;
+}
+.nv-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+.nv-line > span {
+  display: block;
+  animation: pr-letter 1.1s var(--ease) var(--d, 0ms) both;
+}
+.nv-fade {
+  animation: pr-rise 0.9s var(--ease) var(--d, 0ms) both;
+}
+.nv1 .lead,
+.nv3 .lead {
+  margin: 0 0 1.2rem;
+}
+
+/* ===== 1 · Momentos ===== */
+.nv1 {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.nv1-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.nv1-arch {
+  width: min(100%, 340px);
+  animation: pr-pop 1s var(--ease) 0.1s both;
+}
+.nv1-swap {
+  display: grid;
+  place-items: center;
+  animation: pr-swap 0.9s var(--ease) both;
+}
+.nv1-swap svg {
+  width: 88%;
+}
+.nv1-ring {
+  position: absolute;
+  width: min(120%, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(184, 147, 74, 0.45);
+  animation: nv-spin 40s linear infinite;
+  pointer-events: none;
+}
+@keyframes nv-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.nv1-tabs {
+  list-style: none;
+  margin: 1.6rem 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.nv1-tabs li {
+  border-bottom: 1px solid var(--line);
+}
+.nv1-tabs button {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(9rem, 12rem) 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  overflow: hidden;
+}
+.nv1-tabs button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.nv1-t {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--muted);
+  transition: color 0.4s, translate 0.6s var(--ease);
+}
+.nv1-n {
+  font-size: 0.92rem;
+  color: var(--muted);
+  opacity: 0.55;
+  transition: opacity 0.4s;
+}
+.nv1-tabs .is-on .nv1-t {
+  color: var(--gold-ink);
+  translate: 8px 0;
+}
+.nv1-tabs .is-on .nv1-n {
+  opacity: 1;
+}
+.nv1-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--gold-grad);
+  transform-origin: left;
+  animation: pr-line 3.8s linear both;
+}
+
+/* ===== 2 · Manifiesto ===== */
+.nv2 {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+.nv2 .nv-title {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+.nv2-text {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  line-height: 1.4;
+}
+.nv2-w {
+  color: rgba(100, 93, 78, 0.28);
+  transition: color 0.6s var(--ease);
+}
+.nv2-w.is-lit {
+  color: var(--ink);
+}
+.nv2-pieces {
+  list-style: none;
+  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  display: flex;
+  gap: clamp(0.5rem, 3vw, 2.5rem);
+  justify-content: center;
+}
+.nv2-pieces li {
+  width: clamp(70px, 12vw, 150px);
+  opacity: 0.9;
+  animation: pr-float 7s ease-in-out var(--d, 0s) infinite;
+}
+.nv2-pieces svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== 3 · Collage ===== */
+.nv3 {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.nv3-collage {
+  position: relative;
+  height: clamp(380px, 42vw, 560px);
+}
+.nv3-card {
+  position: absolute;
+  width: 44%;
+  animation: pr-rise 1s var(--ease) var(--d, 0ms) both;
+  transition: translate 0.8s var(--ease), rotate 0.8s var(--ease);
+}
+.nv3-card .nv3-arch {
+  width: 100%;
+  animation: pr-float 8s ease-in-out var(--d, 0ms) infinite;
+  box-shadow: 0 24px 40px -22px rgba(120, 88, 20, 0.35);
+}
+.nv3-card.a {
+  left: 0;
+  top: 8%;
+  rotate: -4deg;
+  z-index: 1;
+}
+.nv3-card.b {
+  left: 28%;
+  top: 0;
+  z-index: 3;
+}
+.nv3-card.c {
+  right: 0;
+  top: 18%;
+  rotate: 4deg;
+  z-index: 2;
+}
+.nv3-collage:hover .nv3-card.a {
+  translate: -14px 0;
+  rotate: -7deg;
+}
+.nv3-collage:hover .nv3-card.c {
+  translate: 14px 0;
+  rotate: 7deg;
+}
+.nv3-arch svg {
+  width: 86%;
+}
+
+@media (max-width: 960px) {
+  .nv1,
+  .nv3 {
+    grid-template-columns: 1fr;
+  }
+  .nv1-tabs button {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-line > span,
+  .nv-fade,
+  .nv1-arch,
+  .nv1-swap,
+  .nv1-ring,
+  .nv1-bar,
+  .nv2-pieces li,
+  .nv3-card,
+  .nv3-card .nv3-arch {
+    animation: none;
+  }
+}
+
+/* Foto del local dentro del arco */
+.nv1-photo {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(180deg, #fff, #f6ecd0);
+}
+.nv1-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: nv-kenburns 18s ease-in-out infinite alternate;
+}
+@keyframes nv-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.nv1-empty {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  color: var(--gold-ink);
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+.nv1-empty small {
+  font-family: var(--body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv1-photo img {
+    animation: none;
+  }
+}
+
+.nv1 {
+  overflow-x: clip;
+}

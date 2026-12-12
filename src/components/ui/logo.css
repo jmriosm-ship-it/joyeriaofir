@@ -1,0 +1,12 @@
+.logo {
+  display: block;
+  aspect-ratio: 2120 / 1090;
+  -webkit-mask: url('../../assets/logo.svg') center / contain no-repeat;
+  mask: url('../../assets/logo.svg') center / contain no-repeat;
+}
+.logo-ink {
+  background: #1f1b14;
+}
+.logo-gold {
+  background: linear-gradient(115deg, #8f6a2a 0%, #c9a456 35%, #e8cf8a 50%, #b88f42 70%, #8a6425 100%);
+}

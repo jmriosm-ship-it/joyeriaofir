@@ -1,0 +1,536 @@
+@import '../components/proposals/proposals.css';
+@import '../components/proposals/ubicacion.css';
+@import '../components/proposals/categoria.css';
+
+/* Páginas de categoría y de pieza */
+.soon {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  min-height: 55vh;
+  align-content: start;
+}
+.soon > * {
+  margin: 0;
+}
+.cat-crumb {
+  display: inline-flex;
+  gap: 0.6rem;
+}
+
+/* doble imagen: pieza → puesta */
+.dbl,
+.dbl-a,
+.dbl-b {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.dbl-a,
+.dbl-b {
+  transition: opacity 0.7s var(--ease), transform 1.1s var(--ease);
+}
+.dbl-b {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.ca1-card:hover .dbl-a,
+.ca1-card:focus-visible .dbl-a {
+  opacity: 0;
+}
+.ca1-card:hover .dbl-b,
+.ca1-card:focus-visible .dbl-b {
+  opacity: 1;
+  transform: none;
+}
+.vista-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vista-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.vista-art .cat-art {
+  width: 100%;
+  height: 100%;
+}
+.vista-art.is-detalle {
+  background: radial-gradient(circle at 40% 35%, #f3e3b8, #e4cb92 70%);
+}
+.vista-art.is-detalle .cat-art svg {
+  scale: 2.3;
+  transform-origin: 50% 42%;
+  translate: 0 14%;
+  animation: none;
+}
+.ca1-media .dbl .cat-art svg,
+.ca1-media .dbl-a .cat-art svg {
+  transform: none;
+}
+.ca1-card:hover .cat-art svg {
+  transform: none;
+}
+
+/* ===== Página de pieza ===== */
+.pp .ca3-body {
+  align-items: start;
+}
+.pp .ca3-stage {
+  display: block;
+}
+.pp-flip {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: pr-swap 0.7s var(--ease) both;
+}
+.pp-flip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -6px;
+}
+.pp-flip .vista-art .cat-art svg {
+  width: 62%;
+}
+.pp-flip .vista-art.is-detalle .cat-art svg {
+  width: 62%;
+  scale: 2.1;
+}
+.pp-flip-hint {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--gold);
+}
+.pp .ca3-giant {
+  z-index: 0;
+}
+.pp-thumbs {
+  margin-top: 0.9rem;
+}
+.ca3-thumbs.pp-thumbs button {
+  position: relative;
+  overflow: hidden;
+  width: 76px;
+  height: 76px;
+}
+.pp-thumbs .vista-art .cat-art svg {
+  width: 80%;
+}
+.pp-thumbs .vista-art.is-detalle .cat-art svg {
+  width: 80%;
+  scale: 2.1;
+}
+.pp-info {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: stretch;
+  align-content: start;
+}
+.pp-info > * {
+  margin: 0;
+}
+.pp-metal {
+  color: var(--muted);
+  margin-top: -0.6rem !important;
+}
+.pp-details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+.pp-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+.pp-details summary::-webkit-details-marker {
+  display: none;
+}
+.pp-details summary::after {
+  content: '+';
+  color: var(--gold-ink);
+  transition: rotate 0.5s var(--ease);
+}
+.pp-details[open] summary::after {
+  rotate: 45deg;
+}
+.pp-details p {
+  margin: 0.8rem 0;
+  color: var(--muted);
+}
+.pp-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.2rem;
+  background: var(--ink);
+  color: #fffdf7;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.5s var(--ease), color 0.5s, translate 0.5s var(--ease);
+}
+.pp-cta:hover {
+  background: var(--gold-grad);
+  color: var(--ink);
+  translate: 0 -2px;
+}
+.pp-box {
+  padding: 1.2rem 1.3rem;
+  background: rgba(255, 253, 247, 0.75);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+.pp-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.pp-box .pp-box-t {
+  color: var(--ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pp-perks {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+}
+.pp-perks a {
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s, color 0.3s;
+}
+.pp-perks a:hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+/* También te puede gustar */
+.pp-more {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+.pp-more-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+.pp-more-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pp-more .c2-prev svg {
+  rotate: 90deg;
+}
+.pp-more .c2-next svg {
+  rotate: -90deg;
+}
+.pp-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(210px, 24%, 300px);
+  gap: clamp(0.9rem, 2vw, 1.6rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pp-rail::-webkit-scrollbar {
+  display: none;
+}
+.pp-rail li {
+  scroll-snap-align: start;
+}
+
+/* ===== Beneficios y pie de página ===== */
+.benef {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.benef-item {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 0.4rem clamp(1rem, 2vw, 2rem);
+  border-left: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.benef-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.benef-item svg {
+  width: 38px;
+  height: 38px;
+  stroke: var(--gold-ink);
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.6s var(--ease);
+}
+.benef-item:hover svg {
+  translate: 0 -4px;
+}
+.benef-item a {
+  border-bottom: 1px solid transparent;
+  justify-self: start;
+}
+.benef-item a:hover {
+  border-color: var(--gold);
+}
+.foot-cols {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--pad) 1.5rem;
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.foot-cols h3 {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.foot-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.foot-cols a:hover {
+  color: var(--gold-ink);
+}
+.foot-base {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.2rem var(--pad) 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .benef {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 0;
+  }
+  .benef-item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .foot-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pp-rail {
+    grid-auto-columns: 62%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-flip,
+  .dbl-a,
+  .dbl-b {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Comprar, falta de talla y guía de medidas */
+.pp-buy {
+  display: grid;
+  gap: 0.7rem;
+}
+.pp-cta-alt {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.pp-perks button {
+  all: unset;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s, color 0.3s;
+}
+.pp-perks button:hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.pp-perks button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.pp-guia {
+  border: 1px solid var(--gold);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  width: min(92vw, 30rem);
+  max-height: 88vh;
+  margin: auto;
+}
+.pp-guia::backdrop {
+  background: rgba(30, 24, 14, 0.45);
+}
+.pp-guia-in {
+  position: relative;
+  padding: 2rem 1.8rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.pp-guia-in h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.pp-guia-in p {
+  margin: 0;
+  color: var(--muted);
+}
+.pp-guia table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.pp-guia th,
+.pp-guia td {
+  text-align: left;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.pp-guia th {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.pp-guia-x {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.pp-guia-x:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+/* Métodos de pago, al final del footer */
+.foot-cols a {
+  overflow-wrap: anywhere;
+}
+.foot-pagos {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem var(--pad) 2.2rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.foot-pagos h3 {
+  margin: 0 0 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.foot-pagos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.foot-pagos li {
+  min-width: 7.5rem;
+  height: 2.6rem;
+  padding: 0 1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.foot-pagos img {
+  max-height: 1.6rem;
+  max-width: 7rem;
+}
+.footer .foot-cols nav {
+  display: block;
+  margin: 0;
+  padding: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: inherit;
+}
+.footer .foot-cols nav a {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  background: none;
+  padding: 0;
+}
+.vista-img.is-zoom {
+  scale: 1.5;
+}
+
+.foot-legal {
+  list-style: none;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.2rem var(--pad) 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  font-size: 0.85rem;
+}
+.foot-legal a:hover {
+  color: var(--gold-ink);
+}
+.foot-legal + .foot-base {
+  border-top: 0;
+}
