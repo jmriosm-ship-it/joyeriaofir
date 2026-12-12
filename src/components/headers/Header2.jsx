@@ -4,12 +4,14 @@ import Piece from '../art/Piece.jsx'
 import { BRAND } from '../../config/site.js'
 import Logo from '../ui/Logo.jsx'
 import { NAV_LINKS } from '../../data/catalog.js'
-import { useCatalogo } from '../../data/tienda.js'
+import { useCatalogo, useTienda } from '../../data/tienda.js'
 
 // Diseño 2 · Vitrina: megamenú a todo el ancho con las piezas dibujadas.
 // En pantallas pequeñas el megamenú se cambia por un menú desplegable.
 export default function Header2({ startOpen = false, sticky = false }) {
   const COLECCIONES = useCatalogo().categorias
+  const hayPiezas = useTienda().productos.some((p) => p.visible)
+  const enlaces = NAV_LINKS.filter((l) => l.href !== '#colecciones' && (l.href !== '#piezas' || hayPiezas))
   const [open, setOpen] = useState(startOpen)
   const [drawer, setDrawer] = useState(false)
   const close = () => {
@@ -39,7 +41,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
           >
             Colecciones <Icon name="chevron" />
           </button>
-          {NAV_LINKS.filter((l) => l.href !== '#colecciones').map((l) => (
+          {enlaces.map((l) => (
             <a key={l.href} className="hlink" href={l.href} onMouseEnter={() => setOpen(false)}>
               {l.label}
             </a>
@@ -95,7 +97,7 @@ export default function Header2({ startOpen = false, sticky = false }) {
           </a>
         ))}
         <div className="h2-drawer-sub">
-          {NAV_LINKS.filter((l) => l.href !== '#colecciones').map((l) => (
+          {enlaces.map((l) => (
             <a key={l.href} href={l.href} tabIndex={drawer ? 0 : -1} onClick={close}>
               {l.label}
             </a>

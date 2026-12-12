@@ -503,13 +503,17 @@ export default function Admin() {
   const [aviso, setAviso] = useState(null)
 
   useEffect(() => {
+    const titulo = document.title
     document.title = 'Panel · Ofir Joyería'
     const meta = document.createElement('meta')
     meta.name = 'robots'
     meta.content = 'noindex'
     document.head.append(meta)
     if (MODO === 'supabase') supabase().then((sb) => sb.auth.getSession().then(({ data }) => setSesion(!!data.session)))
-    return () => meta.remove()
+    return () => {
+      meta.remove()
+      document.title = titulo
+    }
   }, [])
 
   const salir = async () => {
@@ -552,16 +556,16 @@ export default function Admin() {
       {t.error && <Aviso tipo="error">{t.error}</Aviso>}
       {t.baseVacia && (
         <Aviso tipo="demo">
-          La base de datos está vacía y la página muestra los productos de ejemplo.{' '}
+          La base de datos está vacía. Guarda las categorías iniciales para poder editarlas.{' '}
           <button
             type="button"
             onClick={() =>
               importarEjemplo()
-                .then(() => setAviso('Listo: ejemplo importado.'))
+                .then(() => setAviso('Listo: categorías creadas.'))
                 .catch((e) => setAviso(`No se pudo importar: ${e.message}`))
             }
           >
-            Importar el ejemplo a la base de datos
+            Crear categorías iniciales
           </button>
         </Aviso>
       )}

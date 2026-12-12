@@ -42,10 +42,10 @@ export default function Categoria({ cat }) {
           </span>
         </h1>
         <p className="lead ca-fade" style={{ '--d': '300ms' }}>
-          {data.texto} {data.items.length} modelos.
+          {data.texto} {data.items.length > 0 ? `${data.items.length} modelos.` : 'Muy pronto tendremos piezas aquí.'}
         </p>
       </header>
-      <div className="ca-fade" style={{ '--d': '450ms' }}>
+      <div className="ca-fade" style={{ '--d': '450ms' }} hidden={tipos.length < 2}>
         <ul className="cat-chips" role="list">
           {tipos.map((t) => (
             <li key={t}>

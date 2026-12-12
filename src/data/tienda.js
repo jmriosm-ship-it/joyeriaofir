@@ -12,11 +12,6 @@ export const MODO = URL && KEY ? 'supabase' : 'demo'
 const LLAVE = 'ofir-tienda-v1'
 
 // ---------- Semilla (datos de ejemplo) ----------
-// Las fotos de src/assets/productos/<id>.jpg y <id>-2.jpg se asignan a su producto.
-const FOTOS = import.meta.glob('../assets/productos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
-const fotosDe = (id) =>
-  [id, id + '-2'].map((n) => Object.entries(FOTOS).find(([ruta]) => new RegExp('/' + n + '\\.(jpe?g|png|webp)$').test(ruta))?.[1]).filter(Boolean)
-
 const horarioTexto = (LOCAL.horario ?? []).map(([d, h]) => `${d}: ${h}`).join('\n')
 
 export const CONFIG_BASE = {
@@ -40,20 +35,7 @@ const semilla = () => ({
     orden: i,
     visible: true,
   })),
-  productos: Object.entries(CATEGORIAS).flatMap(([cat, d]) =>
-    d.items.map((p, i) => ({
-      id: p.id,
-      categoria: cat,
-      nombre: p.nombre,
-      tipo: p.tipo,
-      metal: p.metal,
-      nota: p.nota,
-      precio: null,
-      visible: true,
-      orden: i,
-      fotos: fotosDe(p.id),
-    })),
-  ),
+  productos: [],
   config: { ...CONFIG_BASE },
 })
 

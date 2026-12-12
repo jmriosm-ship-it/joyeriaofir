@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import '../proposals/proposals.css'
 import Piece from '../art/Piece.jsx'
 import useInView from '../../hooks/useInView.js'
-import { DESTACADAS } from '../../data/catalog.js'
+import { formatoPrecio, useCatalogo } from '../../data/tienda.js'
 
 // Gigante: el nombre enorme detrás de la joya, con paralaje
 function Pieza({ p }) {
@@ -45,8 +45,8 @@ function Pieza({ p }) {
             </li>
           ))}
         </ul>
-        <a className="btn-gold pd-fade" style={{ '--d': '1100ms' }} href="#ubicacion">
-          Consultar esta pieza
+        <a className="btn-gold pd-fade" style={{ '--d': '1100ms' }} href={`#/${p.id}/${p.pid}`}>
+          Ver esta pieza
         </a>
       </div>
     </article>
@@ -54,10 +54,22 @@ function Pieza({ p }) {
 }
 
 export default function Destacadas() {
+  const { categorias, porCat } = useCatalogo()
+  const piezas = categorias
+    .flatMap((c) => porCat[c.id].items)
+    .slice(0, 2)
+    .map((x) => ({
+      id: x.categoria,
+      pid: x.id,
+      nombre: x.nombre,
+      texto: x.nota ?? '',
+      detalle: [x.metal, x.tipo, x.precio ? formatoPrecio(x.precio) : ''].filter(Boolean),
+    }))
+  if (piezas.length === 0) return null
   return (
     <section id="piezas">
-      {DESTACADAS.map((p) => (
-        <Pieza key={p.id} p={p} />
+      {piezas.map((p) => (
+        <Pieza key={p.pid} p={p} />
       ))}
     </section>
   )
