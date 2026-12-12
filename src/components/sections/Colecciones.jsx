@@ -5,17 +5,22 @@ import useInView from '../../hooks/useInView.js'
 import { useCatalogo } from '../../data/tienda.js'
 
 // Lista: nombres grandes y una vitrina que cambia al pasar el mouse
+// La sección solo existe cuando hay categorías; por eso los hooks viven en un componente aparte
+// (si no, la animación de entrada nunca se activa cuando las categorías llegan después de cargar).
 export default function Colecciones() {
-  const ref = useInView()
   const COLECCIONES = useCatalogo().categorias
+  return COLECCIONES.length > 0 ? <Lista COLECCIONES={COLECCIONES} /> : null
+}
+
+function Lista({ COLECCIONES }) {
+  const ref = useInView()
   const [elegido, setActivo] = useState(null)
   const activo = elegido ?? COLECCIONES[0]?.id
   const foto = COLECCIONES.find((c) => c.id === activo)?.foto
-  if (COLECCIONES.length === 0) return null
   return (
     <section className="pr c3" id="colecciones" ref={ref}>
       <div className="pr-head">
-        <h2 className="display h2">{COLECCIONES.length} formas de llevar el oro</h2>
+        <h2 className="display h2">{COLECCIONES.length === 1 ? 'Una forma' : `${COLECCIONES.length} formas`} de llevar el oro</h2>
         <p className="muted">Elige por tipo de pieza y encuentra la que cuenta tu historia.</p>
       </div>
       <div className="c3-body">
