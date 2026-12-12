@@ -9,7 +9,7 @@ export const LOCAL = {
   // Pendiente. Formato: [['Lunes a sábado', '9:00 – 18:00']]. Vacío = no se muestra.
   horario: [],
   // enlace de "Cómo llegar" (Google Maps).
-  enlace: 'https://maps.app.goo.gl/rBSNHaT7xG2yUXyW7',
+  enlace: 'https://maps.app.goo.gl/TS9evovUnXatBWV66',
   instagram: 'joyeriaofir',
   correo: 'Maryimarquez28@gmail.com',
   nit: '1091592469-1',
