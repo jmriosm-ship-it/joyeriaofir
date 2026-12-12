@@ -38,7 +38,7 @@ export function Joya({ item, kind = 'anillos' }) {
 export function Vista({ item, kind = 'anillos', n = 0 }) {
   const propia = item.fotos?.[n] || buscar(item.id, n)
   const src = propia || (n ? item.fotos?.[0] || buscar(item.id, 0) : null)
-  if (src) return <img className={`vista-img ${propia ? '' : 'is-zoom'}`} src={src} alt={n ? `${item.nombre}, otra vista` : item.nombre} loading="lazy" />
+  if (src) return <img className={`vista-img ${propia ? (n === 0 ? 'is-pieza' : '') : 'is-zoom'}`} src={src} alt={n ? `${item.nombre}, otra vista` : item.nombre} loading="lazy" />
   return (
     <span className={`vista-art ${n ? 'is-detalle' : ''}`}>
       <Joya item={item} kind={kind} />
