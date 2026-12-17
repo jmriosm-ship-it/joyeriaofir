@@ -785,3 +785,30 @@
     display: none;
   }
 }
+
+/* Foto de la categoría flotando: la joya sin caja, con sombra suave */
+.pd3-foto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+  border: 0;
+  mix-blend-mode: multiply;
+  filter: brightness(1.07) contrast(1.12) drop-shadow(0 26px 22px rgba(90, 64, 18, 0.22));
+  scale: 1.12;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
+  animation: pr-float 7s ease-in-out 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd3-foto {
+    animation: none;
+  }
+}
+
+a.pd3-stage {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
