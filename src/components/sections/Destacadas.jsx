@@ -2,13 +2,11 @@ import { useRef } from 'react'
 import '../proposals/proposals.css'
 import Piece from '../art/Piece.jsx'
 import useInView from '../../hooks/useInView.js'
-import useFondoClaro from '../../hooks/useFondoClaro.js'
 import { textoPrecio, useCatalogo } from '../../data/tienda.js'
 
 // Gigante: el nombre enorme detrás de la joya, con paralaje
 function Pieza({ p }) {
   const ref = useInView()
-  const claro = useFondoClaro(p.foto)
   const box = useRef(null)
   const palabra = p.nombre.split(' ').pop()
   const mover = (e) => {
@@ -30,7 +28,7 @@ function Pieza({ p }) {
           ))}
         </span>
         <div className="pd3-ring">
-          {p.foto ? <img className={`pd3-foto ${claro ? 'is-flota' : 'is-marco'}`} src={p.foto} alt={p.nombre} /> : <Piece kind={p.id} />}
+          <Piece kind={p.id} />
         </div>
         <h2 className="display pd3-title pd-fade" style={{ '--d': '600ms' }}>
           {p.nombre}
@@ -57,7 +55,7 @@ function Pieza({ p }) {
 
 export default function Destacadas() {
   const { categorias, porCat } = useCatalogo()
-  // Una pieza por cada categoría (prefiere la que tiene foto)
+  // Una pieza por cada categoría; se muestra el dibujo dorado flotando, sin foto
   const piezas = categorias
     .map((c) => {
       const items = porCat[c.id].items
@@ -68,7 +66,6 @@ export default function Destacadas() {
       id: x.categoria,
       pid: x.id,
       nombre: x.nombre,
-      foto: x.fotos?.[0],
       texto: x.nota ?? '',
       detalle: [x.metal, x.tipo, textoPrecio(x)].filter(Boolean),
     }))
