@@ -8,6 +8,7 @@ import {
   etiquetaGramos,
   textoPrecio,
   variantesDe,
+  vendePorGramos,
   guardarCategorias,
   guardarConfig,
   guardarProducto,
@@ -93,7 +94,8 @@ function Productos({ t }) {
     if (!d.categoria) return setMsg({ tipo: 'error', t: 'Elige una categoría.' })
     // pesos y precios: se limpian, se validan y se ordenan
     let variantes
-    if (d.variantes?.length) {
+    if (!vendePorGramos(categorias.find((c) => c.id === d.categoria))) variantes = []
+    else if (d.variantes?.length) {
       // los pesos sin precio se descartan al guardar; un precio sin gramos es un error
       const filas = d.variantes.filter((v) => Number(v.precio) > 0)
       const g = filas.map((v) => Number(String(v.g).replace(',', '.')))
@@ -241,6 +243,7 @@ function Productos({ t }) {
               </label>
             </section>
 
+            {vendePorGramos(cat) && (
             <section className="adm-sec">
               <h4>Pesos y precios (si se vende por gramos)</h4>
               <p className="adm-nota">
@@ -285,6 +288,7 @@ function Productos({ t }) {
                 {variantesDe(d).length > 0 && <small className="adm-nota">{variantesDe(d).map((v) => etiquetaGramos(v.g)).join(' · ')}</small>}
               </div>
             </section>
+            )}
 
             <section className="adm-sec adm-fila">
               <div>

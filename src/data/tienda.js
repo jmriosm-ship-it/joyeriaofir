@@ -104,6 +104,8 @@ export const variantesDe = (p) =>
     .filter((v) => Number(v?.g) > 0 && Number(v?.precio) > 0)
     .map((v) => ({ g: Number(v.g), precio: Number(v.precio) }))
     .sort((a, b) => a.g - b.g)
+// Los relojes no se venden por gramos; el resto (anillos, collares, aretes...) sí
+export const vendePorGramos = (cat) => !/reloj/i.test(`${cat?.id ?? ''} ${cat?.nombre ?? ''}`)
 export const etiquetaGramos = (g) => `${String(g).replace('.', ',')} g`
 // Lo que se ve en tarjetas y listas: el precio, o "Desde $X" si tiene pesos
 export const textoPrecio = (p) => {
