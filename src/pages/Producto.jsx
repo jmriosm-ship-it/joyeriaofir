@@ -5,7 +5,7 @@ import '../components/proposals/categoria.css'
 import './paginas.css'
 import useInView from '../hooks/useInView.js'
 import { SERVICIOS } from '../data/catalog.js'
-import { formatoPrecio, useCatalogo } from '../data/tienda.js'
+import { etiquetaGramos, formatoPrecio, useCatalogo, variantesDe } from '../data/tienda.js'
 import { Corazon } from '../components/ui/Paneles.jsx'
 import { agregarABolsa, enBolsa } from '../data/bolsa.js'
 import { Doble, Migas, Vista } from './comunes.jsx'
@@ -143,6 +143,7 @@ export default function Producto({ cat, id }) {
   const [vista, setVista] = useState(0)
   const [guia, setGuia] = useState(false)
   const [agregada, setAgregada] = useState(false)
+  const [gramos, setGramos] = useState(null)
 
   if (i < 0) {
     return (
@@ -156,6 +157,9 @@ export default function Producto({ cat, id }) {
   }
   const a = data.items[i]
   const med = data.medida
+  const variantes = variantesDe(a)
+  const elegida = variantes.find((v) => v.g === gramos) ?? variantes[0] ?? null
+  const pesoBolsa = elegida?.g
   const g = GUIAS[cat] ?? GUIA_GENERAL
   const ruta = [
     { t: 'Inicio', href: '#top' },
@@ -199,8 +203,37 @@ export default function Producto({ cat, id }) {
           <h1 className="display ca3-name">{a.nombre}</h1>
           <p className="pp-metal">
             {a.metal}
-            {a.precio ? ` · ${formatoPrecio(a.precio)}` : ""}
+            {!variantes.length && a.precio ? ` · ${formatoPrecio(a.precio)}` : ''}
           </p>
+
+          {variantes.length > 0 && (
+            <div className="pp-pesos">
+              <p className="pp-pesos-t" id="pp-pesos-t">
+                Elige el peso
+              </p>
+              <ul role="radiogroup" aria-labelledby="pp-pesos-t">
+                {variantes.map((v) => (
+                  <li key={v.g}>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={v.g === elegida.g}
+                      className={v.g === elegida.g ? 'is-on' : ''}
+                      onClick={() => {
+                        setGramos(v.g)
+                        setAgregada(false)
+                      }}
+                    >
+                      {etiquetaGramos(v.g)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="pp-precio" aria-live="polite">
+                <span>{etiquetaGramos(elegida.g)}</span> {formatoPrecio(elegida.precio)}
+              </p>
+            </div>
+          )}
 
           <details className="pp-details">
             <summary>Ver detalles del producto</summary>
@@ -230,7 +263,7 @@ export default function Producto({ cat, id }) {
                 type="button"
                 className="pp-cta pp-cta-alt"
                 onClick={() => {
-                  agregarABolsa(cat, a.id)
+                  agregarABolsa(cat, a.id, pesoBolsa)
                   setAgregada(true)
                 }}
               >
@@ -242,7 +275,7 @@ export default function Producto({ cat, id }) {
               type="button"
               className="pp-cta"
               onClick={() => {
-                if (!enBolsa(cat, a.id)) agregarABolsa(cat, a.id)
+                if (!enBolsa(cat, a.id, pesoBolsa)) agregarABolsa(cat, a.id, pesoBolsa)
                 location.hash = '#/bolsa'
               }}
             >

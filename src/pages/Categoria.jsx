@@ -4,7 +4,7 @@ import '../components/proposals/ubicacion.css'
 import '../components/proposals/categoria.css'
 import './paginas.css'
 import useInView from '../hooks/useInView.js'
-import { formatoPrecio, useCatalogo } from '../data/tienda.js'
+import { textoPrecio, useCatalogo } from '../data/tienda.js'
 import { Doble, Migas } from './comunes.jsx'
 import { Corazon } from '../components/ui/Paneles.jsx'
 
@@ -68,7 +68,7 @@ export default function Categoria({ cat }) {
               <span className="ca1-name">{a.nombre}</span>
               <span className="ca1-meta">
                 {[a.tipo, a.metal].filter(Boolean).join(' · ')}
-                {a.precio ? ` · ${formatoPrecio(a.precio)}` : ''}
+                {textoPrecio(a) ? ` · ${textoPrecio(a)}` : ''}
               </span>
             </a>
             <Corazon cat={cat} id={a.id} className="corazon-card" />

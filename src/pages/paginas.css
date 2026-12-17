@@ -560,3 +560,62 @@ button.pp-cta {
   cursor: pointer;
 }
 
+
+/* Piezas que se venden por peso: el cliente elige los gramos y ve su precio */
+.pp-pesos {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.4rem 0 0.2rem;
+}
+.pp-pesos-t {
+  margin: 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pp-pesos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pp-pesos button {
+  min-width: 3.4rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.pp-pesos button:hover {
+  border-color: var(--gold);
+}
+.pp-pesos button.is-on {
+  border-color: var(--gold-ink);
+  box-shadow: 0 0 0 1px var(--gold-ink);
+  background: var(--ivory);
+}
+.pp-pesos button:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+.pp-precio {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--ink);
+}
+.pp-precio span {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.5rem;
+}

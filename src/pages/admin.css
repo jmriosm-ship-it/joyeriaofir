@@ -567,3 +567,21 @@ textarea.adm-in {
 .adm-foto-cat {
   width: 8rem;
 }
+
+.adm-var {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: 0.7rem;
+  align-items: end;
+  margin-top: 0.5rem;
+}
+.adm-var .adm-f {
+  margin: 0;
+}
+.adm-var-acc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}

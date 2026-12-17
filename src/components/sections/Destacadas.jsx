@@ -3,7 +3,7 @@ import '../proposals/proposals.css'
 import Piece from '../art/Piece.jsx'
 import useInView from '../../hooks/useInView.js'
 import useFondoClaro from '../../hooks/useFondoClaro.js'
-import { formatoPrecio, useCatalogo } from '../../data/tienda.js'
+import { textoPrecio, useCatalogo } from '../../data/tienda.js'
 
 // Gigante: el nombre enorme detrás de la joya, con paralaje
 function Pieza({ p }) {
@@ -70,7 +70,7 @@ export default function Destacadas() {
       nombre: x.nombre,
       foto: x.fotos?.[0],
       texto: x.nota ?? '',
-      detalle: [x.metal, x.tipo, x.precio ? formatoPrecio(x.precio) : ''].filter(Boolean),
+      detalle: [x.metal, x.tipo, textoPrecio(x)].filter(Boolean),
     }))
   if (piezas.length === 0) return null
   return (

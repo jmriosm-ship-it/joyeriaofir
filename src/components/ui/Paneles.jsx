@@ -4,7 +4,7 @@ import '../../pages/paginas.css'
 import './paneles.css'
 import Icon from './Icon.jsx'
 import { Vista } from '../../pages/comunes.jsx'
-import { formatoPrecio, useCatalogo } from '../../data/tienda.js'
+import { textoPrecio, useCatalogo } from '../../data/tienda.js'
 import { alternarFavorito, useFavoritos } from '../../data/favoritos.js'
 
 // Panel lateral: un <dialog> que entra por la derecha.
@@ -39,7 +39,7 @@ function Fila({ p, onIr }) {
         </span>
         <span className="pn-txt">
           <span className="pn-name">{p.nombre}</span>
-          <span className="pn-meta">{[p.tipo, p.metal, formatoPrecio(p.precio)].filter(Boolean).join(' · ')}</span>
+          <span className="pn-meta">{[p.tipo, p.metal, textoPrecio(p)].filter(Boolean).join(' · ')}</span>
         </span>
       </a>
     </li>

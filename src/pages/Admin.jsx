@@ -5,7 +5,9 @@ import { Doble } from './comunes.jsx'
 import {
   MODO,
   borrarProducto,
-  formatoPrecio,
+  etiquetaGramos,
+  textoPrecio,
+  variantesDe,
   guardarCategorias,
   guardarConfig,
   guardarProducto,
@@ -89,9 +91,20 @@ function Productos({ t }) {
   const guardar = async () => {
     if (!d.nombre.trim()) return setMsg({ tipo: 'error', t: 'Ponle un nombre al producto.' })
     if (!d.categoria) return setMsg({ tipo: 'error', t: 'Elige una categoría.' })
+    // pesos y precios: se limpian, se validan y se ordenan
+    let variantes
+    if (d.variantes?.length) {
+      // los pesos sin precio se descartan al guardar; un precio sin gramos es un error
+      const filas = d.variantes.filter((v) => Number(v.precio) > 0)
+      const g = filas.map((v) => Number(String(v.g).replace(',', '.')))
+      const mal = filas.findIndex((v, i) => !(g[i] > 0) || !(Number(v.precio) > 0))
+      if (mal >= 0) return setMsg({ tipo: 'error', t: `En «Pesos y precios» la fila ${mal + 1} tiene precio pero no gramos.` })
+      if (new Set(g).size !== g.length) return setMsg({ tipo: 'error', t: 'En «Pesos y precios» hay un peso repetido.' })
+      variantes = filas.map((v, i) => ({ g: g[i], precio: Number(v.precio) })).sort((a, b) => a.g - b.g)
+    }
     setOcupado(true)
     try {
-      const p = { ...d, nombre: d.nombre.trim(), id: d.id ?? nuevoId(d.nombre) }
+      const p = { ...d, nombre: d.nombre.trim(), id: d.id ?? nuevoId(d.nombre), ...(variantes ? { variantes } : {}) }
       await guardarProducto(p)
       setSel(p.id)
       setOrig(p)
@@ -135,7 +148,7 @@ function Productos({ t }) {
             <span>
               <b>{p.nombre}</b>
               <small>
-                {categorias.find((c) => c.id === p.categoria)?.nombre ?? '—'} · {p.precio ? formatoPrecio(p.precio) : 'sin precio'}
+                {categorias.find((c) => c.id === p.categoria)?.nombre ?? '—'} · {textoPrecio(p) || 'sin precio'}
                 {p.visible ? '' : ' · oculto'}
               </small>
             </span>
@@ -228,6 +241,51 @@ function Productos({ t }) {
               </label>
             </section>
 
+            <section className="adm-sec">
+              <h4>Pesos y precios (si se vende por gramos)</h4>
+              <p className="adm-nota">
+                Agrega cada peso con su precio. En la página el cliente elige el peso y ve ese precio; en la bolsa y en el pedido sale el precio del peso que eligió. Los pesos sin precio no se guardan. Si agregas pesos, el campo «Precio» de arriba ya no se usa.
+              </p>
+              {(d.variantes ?? []).map((v, i) => (
+                <div className="adm-var" key={i}>
+                  <label className="adm-f">
+                    <span>Gramos</span>
+                    <input className="adm-in" inputMode="decimal" placeholder="Ej. 3" value={v.g ?? ''} onChange={(e) => cambia('variantes', d.variantes.map((x, j) => (j === i ? { ...x, g: e.target.value.replace(/[^\d.,]/g, '') } : x)))} />
+                  </label>
+                  <label className="adm-f">
+                    <span>Precio (COP)</span>
+                    <input
+                      className="adm-in"
+                      inputMode="numeric"
+                      placeholder="Ej. 10.000.000"
+                      value={v.precio ? Number(v.precio).toLocaleString('es-CO') : ''}
+                      onChange={(e) => cambia('variantes', d.variantes.map((x, j) => (j === i ? { ...x, precio: e.target.value.replace(/\D/g, '') || null } : x)))}
+                    />
+                  </label>
+                  <button type="button" className="adm-x" aria-label={`Quitar el peso ${v.g || i + 1}`} onClick={() => cambia('variantes', d.variantes.filter((_, j) => j !== i))}>
+                    ×
+                  </button>
+                </div>
+              ))}
+              <div className="adm-var-acc">
+                <button type="button" className="adm-btn is-claro" onClick={() => cambia('variantes', [...(d.variantes ?? []), { g: '', precio: null }])}>
+                  + Agregar peso
+                </button>
+                <button
+                  type="button"
+                  className="adm-btn is-claro"
+                  onClick={() => {
+                    const hay = new Set((d.variantes ?? []).map((v) => Number(String(v.g).replace(',', '.'))))
+                    const nuevas = Array.from({ length: 10 }, (_, k) => k + 1).filter((g) => !hay.has(g)).map((g) => ({ g: String(g), precio: null }))
+                    cambia('variantes', [...(d.variantes ?? []), ...nuevas].sort((a, b) => Number(String(a.g).replace(',', '.')) - Number(String(b.g).replace(',', '.'))))
+                  }}
+                >
+                  Crear de 1 a 10 g
+                </button>
+                {variantesDe(d).length > 0 && <small className="adm-nota">{variantesDe(d).map((v) => etiquetaGramos(v.g)).join(' · ')}</small>}
+              </div>
+            </section>
+
             <section className="adm-sec adm-fila">
               <div>
                 <b>Visible en la página</b>
@@ -265,7 +323,7 @@ function Productos({ t }) {
               <span className="ca1-name">{d.nombre || 'Nombre del producto'}</span>
               <span className="ca1-meta">
                 {[d.tipo, d.metal].filter(Boolean).join(' · ')}
-                {d.precio ? ` · ${formatoPrecio(d.precio)}` : ''}
+                {textoPrecio(d) ? ` · ${textoPrecio(d)}` : ''}
               </span>
             </a>
             <p className="adm-nota">

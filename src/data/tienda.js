@@ -98,6 +98,19 @@ export function useCatalogo() {
 
 export const formatoPrecio = (n) => (n ? `$ ${Number(n).toLocaleString('es-CO')}` : '')
 
+// Pesos y precios de una pieza que se vende por gramos: [{ g: 3, precio: 10000000 }, ...]
+export const variantesDe = (p) =>
+  (p?.variantes ?? [])
+    .filter((v) => Number(v?.g) > 0 && Number(v?.precio) > 0)
+    .map((v) => ({ g: Number(v.g), precio: Number(v.precio) }))
+    .sort((a, b) => a.g - b.g)
+export const etiquetaGramos = (g) => `${String(g).replace('.', ',')} g`
+// Lo que se ve en tarjetas y listas: el precio, o "Desde $X" si tiene pesos
+export const textoPrecio = (p) => {
+  const v = variantesDe(p)
+  return v.length ? `Desde ${formatoPrecio(Math.min(...v.map((x) => x.precio)))}` : formatoPrecio(p?.precio)
+}
+
 // ---------- Supabase (carga perezosa: la página pública no lo descarga sin llaves) ----------
 let cliente
 export async function supabase() {
@@ -140,6 +153,9 @@ const reemplazar = (lista, item) => (lista.some((x) => x.id === item.id) ? lista
 
 export async function guardarProducto(p) {
   const fila = { ...p, precio: p.precio ? Number(p.precio) : null }
+  // Si la base aún no tiene la columna de pesos y no hay pesos, no se envía el campo
+  const conocido = estado.productos.find((x) => x.id === p.id)
+  if (!fila.variantes?.length && !(conocido && 'variantes' in conocido)) delete fila.variantes
   if (MODO === 'supabase') {
     const { error } = await (await supabase()).from('productos').upsert(fila)
     if (error) throw error

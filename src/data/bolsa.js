@@ -28,9 +28,11 @@ const poner = (nueva) => {
 
 export const useBolsa = () => useSyncExternalStore(suscribir, () => lista)
 
-export const enBolsa = (cat, id) => lista.some((x) => x.k === `${cat}/${id}`)
-export const agregarABolsa = (cat, id) => {
-  const k = `${cat}/${id}`
+// g (gramos) es opcional: la misma pieza en otro peso es otra línea
+const llave = (cat, id, g) => (g ? `${cat}/${id}@${g}` : `${cat}/${id}`)
+export const enBolsa = (cat, id, g) => lista.some((x) => x.k === llave(cat, id, g))
+export const agregarABolsa = (cat, id, g) => {
+  const k = llave(cat, id, g)
   poner(lista.some((x) => x.k === k) ? lista.map((x) => (x.k === k ? { ...x, n: Math.min(x.n + 1, 20) } : x)) : [...lista, { k, n: 1, nota: '' }])
 }
 export const cambiarLinea = (k, cambio) => poner(lista.map((x) => (x.k === k ? { ...x, ...cambio } : x)))
