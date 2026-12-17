@@ -786,20 +786,30 @@
   }
 }
 
-/* Foto de producto flotando: el fondo claro del estudio se funde con la página */
+/* Foto de producto en las piezas destacadas.
+   is-flota: foto de estudio con fondo claro -> la joya flota sin caja.
+   is-marco: foto de ambiente -> se muestra completa en un arco dorado. */
 .pd3-foto {
   width: 100%;
+  display: block;
+}
+.pd3-foto.is-flota {
   aspect-ratio: 1;
   object-fit: contain;
-  display: block;
-  border: 0;
   mix-blend-mode: multiply;
   filter: brightness(1.07) contrast(1.12) drop-shadow(0 26px 22px rgba(90, 64, 18, 0.22));
-  /* acerca la joya y recorta los bordes de la foto para que solo quede ella */
   scale: 1.5;
   translate: 3% 7%;
   -webkit-mask-image: radial-gradient(closest-side, #000 48%, transparent 90%);
   mask-image: radial-gradient(closest-side, #000 48%, transparent 90%);
+  animation: pr-float 7s ease-in-out 1.2s infinite;
+}
+.pd3-foto.is-marco {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 24px 40px -18px rgba(90, 64, 18, 0.35);
   animation: pr-float 7s ease-in-out 1.2s infinite;
 }
 @media (prefers-reduced-motion: reduce) {

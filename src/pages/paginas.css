@@ -560,16 +560,3 @@ button.pp-cta {
   cursor: pointer;
 }
 
-/* Foto de la pieza sola: el fondo claro de estudio se funde con la tarjeta y la joya queda "flotando" */
-.vista-img.is-pieza {
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: brightness(1.07) contrast(1.1);
-}
-.pp-flip .vista-img.is-pieza {
-  filter: brightness(1.07) contrast(1.1) drop-shadow(0 22px 20px rgba(90, 64, 18, 0.2));
-}
-/* La animación de la ficha aísla la imagen: se mezcla el botón completo con el fondo */
-.pp-flip:has(.is-pieza) {
-  mix-blend-mode: multiply;
-}

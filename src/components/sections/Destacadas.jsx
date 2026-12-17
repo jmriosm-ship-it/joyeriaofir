@@ -2,11 +2,13 @@ import { useRef } from 'react'
 import '../proposals/proposals.css'
 import Piece from '../art/Piece.jsx'
 import useInView from '../../hooks/useInView.js'
+import useFondoClaro from '../../hooks/useFondoClaro.js'
 import { formatoPrecio, useCatalogo } from '../../data/tienda.js'
 
 // Gigante: el nombre enorme detrás de la joya, con paralaje
 function Pieza({ p }) {
   const ref = useInView()
+  const claro = useFondoClaro(p.foto)
   const box = useRef(null)
   const palabra = p.nombre.split(' ').pop()
   const mover = (e) => {
@@ -28,7 +30,7 @@ function Pieza({ p }) {
           ))}
         </span>
         <div className="pd3-ring">
-          {p.foto ? <img className="pd3-foto" src={p.foto} alt={p.nombre} /> : <Piece kind={p.id} />}
+          {p.foto ? <img className={`pd3-foto ${claro ? 'is-flota' : 'is-marco'}`} src={p.foto} alt={p.nombre} /> : <Piece kind={p.id} />}
         </div>
         <h2 className="display pd3-title pd-fade" style={{ '--d': '600ms' }}>
           {p.nombre}
