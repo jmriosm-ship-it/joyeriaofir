@@ -5,6 +5,10 @@ import { Doble } from './comunes.jsx'
 import {
   MODO,
   borrarProducto,
+  FORMAS,
+  coloresDe,
+  modelosDe,
+  tiposDe,
   textoPrecio,
   unidadDe,
   variantesDe,
@@ -106,7 +110,10 @@ function Productos({ t }) {
     }
     setOcupado(true)
     try {
-      const p = { ...d, nombre: d.nombre.trim(), id: d.id ?? nuevoId(d.nombre), ...(variantes ? { variantes } : {}) }
+      const colores = coloresDe(d)
+      const modelos = modelosDe(d)
+      const tipos = tiposDe(d)
+      const p = { ...d, nombre: d.nombre.trim(), id: d.id ?? nuevoId(d.nombre), ...(variantes ? { variantes } : {}), colores, modelos, tipos }
       await guardarProducto(p)
       setSel(p.id)
       setOrig(p)
@@ -290,6 +297,89 @@ function Productos({ t }) {
               </div>
             </section>
             )}
+
+            {unidad.balines && (
+              <>
+                <section className="adm-sec">
+                  <h4>Modelos de la manilla (hasta 10)</h4>
+                  <p className="adm-nota">Ponles el nombre que quieras (por ejemplo «Medio a los lados» o «Puntas») y elige cómo se arma cada uno. El cliente los ve como botones y el precio sale de los números de balín de arriba.</p>
+                  {(d.modelos ?? []).map((m, i) => (
+                    <div className="adm-modelo" key={i}>
+                      <label className="adm-f">
+                        <span>Nombre del modelo</span>
+                        <input className="adm-in" placeholder="Ej. Medio a los lados" value={m.nombre ?? ''} onChange={(e) => cambia('modelos', d.modelos.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))} />
+                      </label>
+                      <label className="adm-f">
+                        <span>Cómo se arma</span>
+                        <select className="adm-in" value={m.forma ?? 'cantidad'} onChange={(e) => cambia('modelos', d.modelos.map((x, j) => (j === i ? { ...x, forma: e.target.value } : x)))}>
+                          {FORMAS.map((f) => (
+                            <option key={f.id} value={f.id}>
+                              {f.nombre}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <button type="button" className="adm-x" aria-label={`Quitar el modelo ${m.nombre || i + 1}`} onClick={() => cambia('modelos', d.modelos.filter((_, j) => j !== i))}>
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                  <div className="adm-var-acc">
+                    <button type="button" className="adm-btn is-claro" disabled={(d.modelos ?? []).length >= 10} onClick={() => cambia('modelos', [...(d.modelos ?? []), { nombre: '', forma: 'cantidad' }])}>
+                      + Agregar modelo
+                    </button>
+                    <small className="adm-nota">{(d.modelos ?? []).length} de 10</small>
+                  </div>
+                </section>
+
+                <section className="adm-sec">
+                  <h4>Tipos de balín (opcional)</h4>
+                  <p className="adm-nota">Si hay dos o más tipos de balín (por ejemplo «Liso» y «Diamantado»), agrégalos. El cliente escoge uno; el precio es el mismo.</p>
+                  {(d.tipos ?? []).map((t, i) => (
+                    <div className="adm-color" key={i}>
+                      <label className="adm-f">
+                        <span>Nombre del tipo</span>
+                        <input className="adm-in" placeholder="Ej. Diamantado" value={t ?? ''} onChange={(e) => cambia('tipos', d.tipos.map((x, j) => (j === i ? e.target.value : x)))} />
+                      </label>
+                      <span />
+                      <button type="button" className="adm-x" aria-label={`Quitar el tipo ${t || i + 1}`} onClick={() => cambia('tipos', d.tipos.filter((_, j) => j !== i))}>
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                  <div className="adm-var-acc">
+                    <button type="button" className="adm-btn is-claro" onClick={() => cambia('tipos', [...(d.tipos ?? []), ''])}>
+                      + Agregar tipo
+                    </button>
+                  </div>
+                </section>
+              </>
+            )}
+
+            <section className="adm-sec">
+              <h4>Colores (opcional)</h4>
+              <p className="adm-nota">Si la pieza viene en varios colores, agrégalos aquí. En la página el cliente elige uno y le llega en el pedido de WhatsApp.</p>
+              {(d.colores ?? []).map((c, i) => (
+                <div className="adm-color" key={i}>
+                  <label className="adm-f">
+                    <span>Nombre del color</span>
+                    <input className="adm-in" placeholder="Ej. Rosado" value={c.nombre ?? ''} onChange={(e) => cambia('colores', d.colores.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))} />
+                  </label>
+                  <label className="adm-f">
+                    <span>Tono</span>
+                    <input className="adm-tono" type="color" value={c.hex || '#cccccc'} onChange={(e) => cambia('colores', d.colores.map((x, j) => (j === i ? { ...x, hex: e.target.value } : x)))} />
+                  </label>
+                  <button type="button" className="adm-x" aria-label={`Quitar el color ${c.nombre || i + 1}`} onClick={() => cambia('colores', d.colores.filter((_, j) => j !== i))}>
+                    ×
+                  </button>
+                </div>
+              ))}
+              <div className="adm-var-acc">
+                <button type="button" className="adm-btn is-claro" onClick={() => cambia('colores', [...(d.colores ?? []), { nombre: '', hex: '#e8a0bf' }])}>
+                  + Agregar color
+                </button>
+              </div>
+            </section>
 
             <section className="adm-sec adm-fila">
               <div>

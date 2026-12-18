@@ -662,3 +662,60 @@ button.pp-cta {
   font-size: 0.82rem;
   margin: 0;
 }
+
+.pp-modelos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pp-modelos button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pp-modelos button:hover {
+  border-color: var(--gold);
+}
+.pp-modelos button.is-on {
+  border-color: var(--gold-ink);
+  box-shadow: 0 0 0 1px var(--gold-ink);
+  background: var(--ivory);
+}
+.pp-modelos button:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+
+/* Colores: círculos para elegir */
+.pp-colores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.pp-colores button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--c);
+  cursor: pointer;
+  padding: 0;
+}
+.pp-colores button.is-on {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+}
+.pp-colores button:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+}

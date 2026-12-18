@@ -16,7 +16,15 @@ const VACIO = { nombre: '', telefono: '', ciudad: '', direccion: '', transportad
 
 export default function Bolsa() {
   const { whatsapp, porCat } = useCatalogo()
-  const pesoDe = (p) => (p.gramos ? [unidadDe({ id: p.cat, nombre: porCat[p.cat]?.nombre }).etiqueta(p.gramos), p.balines ? `${p.balines} ${p.balines === 1 ? 'balín' : 'balines'}` : ''].filter(Boolean).join(', ') : '')
+  const pesoDe = (p) => {
+    const u = unidadDe({ id: p.cat, nombre: porCat[p.cat]?.nombre })
+    const extra = [p.tipo ? `Balín ${p.tipo}` : '', p.color ? `Color ${p.color}` : '']
+    if (!p.gramos) return extra.filter(Boolean).join(', ')
+    const modelo = p.modeloNombre ? `Modelo «${p.modeloNombre}»` : ''
+    if (p.forma === 'graduado' && p.intermedios) return [modelo, `centro ${u.etiqueta(p.gramos)}`, `intermedios ${u.etiqueta(p.intermedios)}`, `extremos ${u.etiqueta(p.extremos)}`, ...extra].filter(Boolean).join(', ')
+    if (p.forma === 'lados' && p.lados) return [modelo, `centro ${u.etiqueta(p.gramos)}`, `lados ${u.etiqueta(p.lados)} (${p.porLado} a cada lado)`, ...extra].filter(Boolean).join(', ')
+    return [modelo, u.etiqueta(p.gramos), p.balines ? `${p.balines} ${p.balines === 1 ? 'balín' : 'balines'}` : '', ...extra].filter(Boolean).join(', ')
+  }
   const [f, setF] = useState(VACIO)
   const [errores, setErrores] = useState({})
   const [enviado, setEnviado] = useState(false)

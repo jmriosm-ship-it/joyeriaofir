@@ -585,3 +585,42 @@ textarea.adm-in {
   align-items: center;
   margin-top: 0.8rem;
 }
+
+.adm-color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.7rem;
+  align-items: end;
+  margin-top: 0.5rem;
+}
+.adm-color .adm-f {
+  margin: 0;
+}
+.adm-tono {
+  width: 3.4rem;
+  height: 2.9rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+
+.adm-modelo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  gap: 0.7rem;
+  align-items: end;
+  margin-top: 0.5rem;
+}
+.adm-modelo .adm-f {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .adm-modelo {
+    grid-template-columns: 1fr auto;
+  }
+  .adm-modelo .adm-f:nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

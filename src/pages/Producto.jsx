@@ -5,7 +5,7 @@ import '../components/proposals/categoria.css'
 import './paginas.css'
 import useInView from '../hooks/useInView.js'
 import { SERVICIOS } from '../data/catalog.js'
-import { formatoPrecio, unidadDe, useCatalogo, variantesDe } from '../data/tienda.js'
+import { coloresDe, formatoPrecio, modelosDe, tiposDe, unidadDe, useCatalogo, variantesDe } from '../data/tienda.js'
 import { Corazon } from '../components/ui/Paneles.jsx'
 import { agregarABolsa, enBolsa } from '../data/bolsa.js'
 import { Doble, Migas, Vista } from './comunes.jsx'
@@ -48,6 +48,26 @@ const GUIAS = {
 const GUIA_GENERAL = {
   titulo: 'Guía de tallas',
   texto: 'Escríbenos o pásate por el local y te ayudamos a elegir la medida.',
+}
+
+// Botones para elegir un número (de balín o de peso)
+function Numeros({ id, titulo, valores, sel, etiqueta, onSel }) {
+  return (
+    <>
+      <p className="pp-pesos-t" id={`${id}-t`}>
+        {titulo}
+      </p>
+      <ul role="radiogroup" aria-labelledby={`${id}-t`}>
+        {valores.map((v) => (
+          <li key={v.g}>
+            <button type="button" role="radio" aria-checked={v.g === sel} className={v.g === sel ? 'is-on' : ''} onClick={() => onSel(v.g)}>
+              {etiqueta(v.g)}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 }
 
 function Guia({ g, abierta, cerrar, ayuda }) {
@@ -145,6 +165,13 @@ export default function Producto({ cat, id }) {
   const [agregada, setAgregada] = useState(false)
   const [gramos, setGramos] = useState(null)
   const [cantidad, setCantidad] = useState(1)
+  const [modelo, setModelo] = useState(1)
+  const [lados, setLados] = useState(null)
+  const [porLado, setPorLado] = useState(1)
+  const [medios, setMedios] = useState(null)
+  const [extremos, setExtremos] = useState(null)
+  const [colorSel, setColorSel] = useState(null)
+  const [tipoSel, setTipoSel] = useState(null)
 
   if (i < 0) {
     return (
@@ -161,8 +188,23 @@ export default function Producto({ cat, id }) {
   const variantes = variantesDe(a)
   const unidad = unidadDe({ id: cat, nombre: data.nombre })
   const elegida = variantes.find((v) => v.g === gramos) ?? variantes[0] ?? null
-  const pesoBolsa = elegida ? (unidad.balines ? `${elegida.g}*${cantidad}` : elegida.g) : undefined
-  const precioElegido = elegida ? elegida.precio * (unidad.balines ? cantidad : 1) + (unidad.balines ? tejido : 0) : 0
+  const lado = variantes.find((v) => v.g === lados) ?? variantes[0] ?? null
+  const modelos = unidad.balines ? modelosDe(a) : []
+  const idxModelo = modelos[modelo - 1] ? modelo : 1
+  const modeloAct = modelos[idxModelo - 1] ?? null
+  const forma = modeloAct?.forma ?? 'cantidad'
+  const m2 = unidad.balines && forma === 'lados'
+  const m3 = unidad.balines && forma === 'graduado'
+  const tipos = tiposDe(a)
+  const tipo = tipos.find((t) => t === tipoSel) ?? tipos[0] ?? null
+  const medio = variantes.find((v) => v.g === medios) ?? variantes[0] ?? null
+  const extremo = variantes.find((v) => v.g === extremos) ?? variantes[0] ?? null
+  // Modelo 1: un mismo número, de 1 a 14 balines. Modelo 2: un balín al centro y 2 a los lados, cada uno con su número.
+  const pesoBolsa = elegida ? (unidad.balines ? (m2 ? `${elegida.g}*${lado.g}x${porLado}*${idxModelo}` : m3 ? `${elegida.g}*${medio.g}x${extremo.g}*${idxModelo}` : `${elegida.g}*${cantidad}*${idxModelo}`) : elegida.g) : undefined
+  const precioElegido = !elegida ? 0 : !unidad.balines ? elegida.precio : (m2 ? elegida.precio + 2 * porLado * lado.precio : m3 ? elegida.precio + 2 * medio.precio + 2 * extremo.precio : elegida.precio * cantidad) + tejido
+  const resumen = !elegida ? '' : !unidad.balines ? unidad.etiqueta(elegida.g) : m3 ? `${modeloAct.nombre} · centro ${unidad.etiqueta(elegida.g)} · intermedios ${unidad.etiqueta(medio.g)} · extremos ${unidad.etiqueta(extremo.g)}` : m2 ? `${modeloAct.nombre} · centro ${unidad.etiqueta(elegida.g)} · lados ${unidad.etiqueta(lado.g)} (${porLado} a cada lado)` : `${modeloAct ? `${modeloAct.nombre} · ` : ''}${unidad.etiqueta(elegida.g)} · ${cantidad} ${cantidad === 1 ? 'balín' : 'balines'}`
+  const colores = coloresDe(a)
+  const color = colores.find((c) => c.nombre === colorSel) ?? colores[0] ?? null
   const g = GUIAS[cat] ?? GUIA_GENERAL
   const ruta = [
     { t: 'Inicio', href: '#top' },
@@ -211,28 +253,57 @@ export default function Producto({ cat, id }) {
 
           {variantes.length > 0 && (
             <div className="pp-pesos">
-              <p className="pp-pesos-t" id="pp-pesos-t">
-                {unidad.elige}
-              </p>
-              <ul role="radiogroup" aria-labelledby="pp-pesos-t">
-                {variantes.map((v) => (
-                  <li key={v.g}>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={v.g === elegida.g}
-                      className={v.g === elegida.g ? 'is-on' : ''}
-                      onClick={() => {
-                        setGramos(v.g)
-                        setAgregada(false)
-                      }}
-                    >
-                      {unidad.etiqueta(v.g)}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {unidad.balines && (
+              {modelos.length > 0 && (
+                <>
+                  <p className="pp-pesos-t" id="pp-modelo-t">
+                    Elige el modelo
+                  </p>
+                  <ul role="radiogroup" aria-labelledby="pp-modelo-t" className="pp-modelos">
+                    {modelos.map((md, k) => (
+                      <li key={md.nombre}>
+                        <button type="button" role="radio" aria-checked={idxModelo === k + 1} className={idxModelo === k + 1 ? 'is-on' : ''} onClick={() => { setModelo(k + 1); setAgregada(false) }}>
+                          {md.nombre}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <Numeros
+                id="pp-num"
+                titulo={m2 || m3 ? 'Número del balín del centro' : unidad.elige}
+                valores={variantes}
+                sel={elegida.g}
+                etiqueta={unidad.etiqueta}
+                onSel={(g) => { setGramos(g); setAgregada(false) }}
+              />
+              {unidad.balines && modelo === 2 && (
+                <Numeros
+                  id="pp-lados"
+                  titulo="Número de los balines de los lados"
+                  valores={variantes}
+                  sel={lado.g}
+                  etiqueta={unidad.etiqueta}
+                  onSel={(g) => { setLados(g); setAgregada(false) }}
+                />
+              )}
+              {m3 && (
+                <>
+                  <Numeros id="pp-medios" titulo="Número de los 2 balines intermedios (uno a cada lado)" valores={variantes} sel={medio.g} etiqueta={unidad.etiqueta} onSel={(g) => { setMedios(g); setAgregada(false) }} />
+                  <Numeros id="pp-extremos" titulo="Número de los 2 balines de los extremos" valores={variantes} sel={extremo.g} etiqueta={unidad.etiqueta} onSel={(g) => { setExtremos(g); setAgregada(false) }} />
+                </>
+              )}
+              {m2 && (
+                <Numeros
+                  id="pp-porlado"
+                  titulo="Balines a cada lado"
+                  valores={[{ g: 1 }, { g: 2 }, { g: 3 }]}
+                  sel={porLado}
+                  etiqueta={(n) => String(n)}
+                  onSel={(n) => { setPorLado(n); setAgregada(false) }}
+                />
+              )}
+              {unidad.balines && modelo === 1 && (
                 <div className="pp-cant">
                   <p className="pp-pesos-t" id="pp-cant-t">
                     ¿Cuántos balines?
@@ -250,13 +321,58 @@ export default function Producto({ cat, id }) {
                 </div>
               )}
               <p className="pp-precio" aria-live="polite">
-                <span>{unidad.etiqueta(elegida.g)}{unidad.balines ? ` · ${cantidad} ${cantidad === 1 ? 'balín' : 'balines'}` : ''}</span> {formatoPrecio(precioElegido)}
+                <span>{resumen}</span> {formatoPrecio(precioElegido)}
               </p>
               {unidad.balines && (
                 <p className="pp-unit">
-                  {formatoPrecio(elegida.precio)} cada balín{tejido > 0 ? ` + ${formatoPrecio(tejido)} del tejido` : ''}
+                  {m3 ? `Centro ${formatoPrecio(elegida.precio)} + 2 intermedios de ${formatoPrecio(medio.precio)} + 2 extremos de ${formatoPrecio(extremo.precio)}` : modelo === 2 ? `Centro ${formatoPrecio(elegida.precio)} + ${2 * porLado} laterales de ${formatoPrecio(lado.precio)}` : `${formatoPrecio(elegida.precio)} cada balín`}
+                  {tejido > 0 ? ` + ${formatoPrecio(tejido)} del tejido` : ''}
                 </p>
               )}
+            </div>
+          )}
+
+          {tipos.length > 0 && (
+            <div className="pp-pesos">
+              <p className="pp-pesos-t" id="pp-tipo-t">
+                Tipo de balín
+              </p>
+              <ul role="radiogroup" aria-labelledby="pp-tipo-t" className="pp-modelos">
+                {tipos.map((t) => (
+                  <li key={t}>
+                    <button type="button" role="radio" aria-checked={t === tipo} className={t === tipo ? 'is-on' : ''} onClick={() => { setTipoSel(t); setAgregada(false) }}>
+                      {t}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {colores.length > 0 && (
+            <div className="pp-pesos">
+              <p className="pp-pesos-t" id="pp-color-t">
+                Elige el color: <b>{color.nombre}</b>
+              </p>
+              <ul role="radiogroup" aria-labelledby="pp-color-t" className="pp-colores">
+                {colores.map((c) => (
+                  <li key={c.nombre}>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={c.nombre === color.nombre}
+                      aria-label={c.nombre}
+                      title={c.nombre}
+                      className={c.nombre === color.nombre ? 'is-on' : ''}
+                      style={{ '--c': c.hex }}
+                      onClick={() => {
+                        setColorSel(c.nombre)
+                        setAgregada(false)
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -288,7 +404,7 @@ export default function Producto({ cat, id }) {
                 type="button"
                 className="pp-cta pp-cta-alt"
                 onClick={() => {
-                  agregarABolsa(cat, a.id, pesoBolsa)
+                  agregarABolsa(cat, a.id, pesoBolsa, color?.nombre, tipo)
                   setAgregada(true)
                 }}
               >
@@ -300,7 +416,7 @@ export default function Producto({ cat, id }) {
               type="button"
               className="pp-cta"
               onClick={() => {
-                if (!enBolsa(cat, a.id, pesoBolsa)) agregarABolsa(cat, a.id, pesoBolsa)
+                if (!enBolsa(cat, a.id, pesoBolsa, color?.nombre, tipo)) agregarABolsa(cat, a.id, pesoBolsa, color?.nombre, tipo)
                 location.hash = '#/bolsa'
               }}
             >

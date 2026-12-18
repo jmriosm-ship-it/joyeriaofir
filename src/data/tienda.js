@@ -108,6 +108,22 @@ export const variantesDe = (p) =>
     .sort((a, b) => a.g - b.g)
 // Los relojes no se venden por gramos; el resto (anillos, collares, aretes...) sí
 export const vendePorGramos = (cat) => !/reloj/i.test(`${cat?.id ?? ''} ${cat?.nombre ?? ''}`)
+// Modelos de una manilla (los nombra quien administra, hasta 10). La forma dice cómo se arma y se cobra:
+// cantidad = un solo número, de 1 a 14 balines · lados = centro + lados · graduado = centro, intermedios y extremos
+export const FORMAS = [
+  { id: 'cantidad', nombre: 'Un solo número, de 1 a 14 balines' },
+  { id: 'lados', nombre: 'Centro y lados (1 a 3 balines a cada lado)' },
+  { id: 'graduado', nombre: 'Graduado: centro, intermedios y extremos' },
+]
+export const modelosDe = (p) =>
+  (p?.modelos ?? [])
+    .filter((m) => String(m?.nombre ?? '').trim())
+    .slice(0, 10)
+    .map((m) => ({ nombre: String(m.nombre).trim(), forma: FORMAS.some((f) => f.id === m.forma) ? m.forma : 'cantidad' }))
+// Tipos de balín (por ejemplo liso o diamantado): solo para escoger, no cambian el precio
+export const tiposDe = (p) => (p?.tipos ?? []).map((t) => String(t ?? '').trim()).filter(Boolean)
+// Colores de una pieza: [{ nombre: 'Rosado', hex: '#f4a6c1' }, ...]
+export const coloresDe = (p) => (p?.colores ?? []).filter((c) => String(c?.nombre ?? '').trim()).map((c) => ({ nombre: String(c.nombre).trim(), hex: c.hex || '#cccccc' }))
 export const etiquetaGramos = (g) => `${String(g).replace('.', ',')} g`
 
 // Qué se elige en cada categoría: las manillas se venden por balines (1 a 12); lo demás, por gramos
@@ -190,6 +206,9 @@ export async function guardarProducto(p) {
   // Si la base aún no tiene la columna de pesos y no hay pesos, no se envía el campo
   const conocido = estado.productos.find((x) => x.id === p.id)
   if (!fila.variantes?.length && !(conocido && 'variantes' in conocido)) delete fila.variantes
+  for (const campo of ['colores', 'modelos', 'tipos']) {
+    if (!fila[campo]?.length && !(conocido && campo in conocido)) delete fila[campo]
+  }
   if (MODO === 'supabase') {
     const { error } = await (await supabase()).from('productos').upsert(fila)
     if (error) throw error
