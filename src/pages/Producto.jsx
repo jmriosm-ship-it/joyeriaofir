@@ -136,7 +136,7 @@ function Tambien({ cat, items, actual }) {
 
 export default function Producto({ cat, id }) {
   const ref = useInView()
-  const { porCat, local: LOCAL, whatsapp: WHATSAPP } = useCatalogo()
+  const { porCat, local: LOCAL, whatsapp: WHATSAPP, tejido } = useCatalogo()
   const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
   const data = porCat[cat]
   const i = data ? data.items.findIndex((x) => x.id === id) : -1
@@ -162,7 +162,7 @@ export default function Producto({ cat, id }) {
   const unidad = unidadDe({ id: cat, nombre: data.nombre })
   const elegida = variantes.find((v) => v.g === gramos) ?? variantes[0] ?? null
   const pesoBolsa = elegida ? (unidad.balines ? `${elegida.g}*${cantidad}` : elegida.g) : undefined
-  const precioElegido = elegida ? elegida.precio * (unidad.balines ? cantidad : 1) : 0
+  const precioElegido = elegida ? elegida.precio * (unidad.balines ? cantidad : 1) + (unidad.balines ? tejido : 0) : 0
   const g = GUIAS[cat] ?? GUIA_GENERAL
   const ruta = [
     { t: 'Inicio', href: '#top' },
@@ -252,7 +252,11 @@ export default function Producto({ cat, id }) {
               <p className="pp-precio" aria-live="polite">
                 <span>{unidad.etiqueta(elegida.g)}{unidad.balines ? ` · ${cantidad} ${cantidad === 1 ? 'balín' : 'balines'}` : ''}</span> {formatoPrecio(precioElegido)}
               </p>
-              {unidad.balines && cantidad > 1 && <p className="pp-unit">{formatoPrecio(elegida.precio)} cada balín</p>}
+              {unidad.balines && (
+                <p className="pp-unit">
+                  {formatoPrecio(elegida.precio)} cada balín{tejido > 0 ? ` + ${formatoPrecio(tejido)} del tejido` : ''}
+                </p>
+              )}
             </div>
           )}
 

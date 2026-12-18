@@ -519,6 +519,14 @@ function Configuracion({ t }) {
         </section>
       ))}
       <section className="adm-sec">
+        <h4>Manillas</h4>
+        <label className="adm-f">
+          <span>Precio del tejido (COP)</span>
+          <input className="adm-in" inputMode="numeric" placeholder="Ej. 10.000" value={c.tejido ? Number(c.tejido).toLocaleString('es-CO') : ''} onChange={(e) => setC({ ...c, tejido: e.target.value.replace(/\D/g, '') })} />
+          <small className="adm-nota">Se suma una vez a cada manilla, además del precio de los balines. Déjalo vacío si no lo cobras.</small>
+        </label>
+      </section>
+      <section className="adm-sec">
         <h4>Horario</h4>
         <label className="adm-f">
           <span>Una línea por fila</span>

@@ -25,6 +25,8 @@ export const CONFIG_BASE = {
   horario: horarioTexto,
   enlace: LOCAL.enlace,
   foto: '',
+  // Lo que cuesta tejer una manilla: se suma una vez a cada manilla
+  tejido: '10000',
 }
 
 const semilla = () => ({
@@ -92,7 +94,7 @@ export function useCatalogo() {
       nit: c.nit,
       foto: c.foto,
     }
-    return { categorias, porCat, local, whatsapp: c.whatsapp }
+    return { categorias, porCat, local, whatsapp: c.whatsapp, tejido: Number(c.tejido) || 0 }
   }, [t.categorias, t.productos, t.config])
 }
 

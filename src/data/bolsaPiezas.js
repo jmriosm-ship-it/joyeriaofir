@@ -6,7 +6,7 @@ import { useCatalogo, useTienda, variantesDe } from './tienda.js'
 // Si un producto ya no existe (o se ocultó), no cuenta y se saca de la bolsa.
 export function useBolsaPiezas() {
   const lineas = useBolsa()
-  const { porCat } = useCatalogo()
+  const { porCat, tejido } = useCatalogo()
   const { cargando } = useTienda()
   const piezas = useMemo(
     () =>
@@ -21,11 +21,11 @@ export function useBolsaPiezas() {
           const peso = g ? variantesDe(item).find((v) => String(v.g) === g) : null
           if (g && !peso) return null
           const balines = b ? Math.min(Math.max(parseInt(b, 10) || 1, 1), 14) : null
-          const precio = peso ? peso.precio * (balines ?? 1) : item.precio
+          const precio = peso ? peso.precio * (balines ?? 1) + (balines ? tejido : 0) : item.precio
           return { ...l, cat, item, gramos: peso?.g ?? null, balines, precio }
         })
         .filter(Boolean),
-    [lineas, porCat],
+    [lineas, porCat, tejido],
   )
   useEffect(() => {
     if (cargando) return
