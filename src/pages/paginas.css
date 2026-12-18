@@ -619,3 +619,46 @@ button.pp-cta {
   color: var(--muted);
   margin-right: 0.5rem;
 }
+
+/* Cantidad de balines (manillas) */
+.pp-cant {
+  display: grid;
+  gap: 0.6rem;
+}
+.pp-cant-ctl {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pp-cant-ctl button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pp-cant-ctl button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.pp-cant-ctl button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pp-cant-ctl button:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+.pp-cant-ctl output {
+  min-width: 2.4rem;
+  text-align: center;
+  font-size: 1.15rem;
+}
+.pp-cant-ctl small,
+.pp-unit {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0;
+}

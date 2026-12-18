@@ -248,7 +248,7 @@ function Productos({ t }) {
             <section className="adm-sec">
               <h4>{unidad.titulo}</h4>
               <p className="adm-nota">
-                {unidad.balines ? 'Agrega cada cantidad de balines con su precio (por ejemplo, 8 balines = $120.000). ' : 'Agrega cada peso con su precio. '}En la página el cliente elige y ve ese precio; en la bolsa y en el pedido sale el precio de lo que eligió. Lo que dejes sin precio no se guarda. Si agregas opciones, el campo «Precio» de arriba ya no se usa.
+                {unidad.balines ? 'Agrega cada número de balín con su precio por balín (por ejemplo, el número 8 = $20.000 cada uno). En la página el cliente elige el número y cuántos balines quiere (de 1 a 14), y el precio se multiplica solo. ' : 'Agrega cada peso con su precio. En la página el cliente elige y ve ese precio. '}En la bolsa y en el pedido sale el precio de lo que eligió. Lo que dejes sin precio no se guarda. Si agregas opciones, el campo «Precio» de arriba ya no se usa.
               </p>
               {(d.variantes ?? []).map((v, i) => (
                 <div className="adm-var" key={i}>
@@ -257,7 +257,7 @@ function Productos({ t }) {
                     <input className="adm-in" inputMode={unidad.decimal ? 'decimal' : 'numeric'} placeholder={unidad.ejemplo} value={v.g ?? ''} onChange={(e) => cambia('variantes', d.variantes.map((x, j) => (j === i ? { ...x, g: e.target.value.replace(unidad.decimal ? /[^\d.,]/g : /\D/g, '') } : x)))} />
                   </label>
                   <label className="adm-f">
-                    <span>Precio (COP)</span>
+                    <span>{unidad.precioCampo ?? 'Precio (COP)'}</span>
                     <input
                       className="adm-in"
                       inputMode="numeric"
@@ -273,7 +273,7 @@ function Productos({ t }) {
               ))}
               <div className="adm-var-acc">
                 <button type="button" className="adm-btn is-claro" onClick={() => cambia('variantes', [...(d.variantes ?? []), { g: '', precio: null }])}>
-                  {unidad.balines ? '+ Agregar cantidad' : '+ Agregar peso'}
+                  {unidad.balines ? '+ Agregar número' : '+ Agregar peso'}
                 </button>
                 <button
                   type="button"

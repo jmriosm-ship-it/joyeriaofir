@@ -144,6 +144,7 @@ export default function Producto({ cat, id }) {
   const [guia, setGuia] = useState(false)
   const [agregada, setAgregada] = useState(false)
   const [gramos, setGramos] = useState(null)
+  const [cantidad, setCantidad] = useState(1)
 
   if (i < 0) {
     return (
@@ -160,7 +161,8 @@ export default function Producto({ cat, id }) {
   const variantes = variantesDe(a)
   const unidad = unidadDe({ id: cat, nombre: data.nombre })
   const elegida = variantes.find((v) => v.g === gramos) ?? variantes[0] ?? null
-  const pesoBolsa = elegida?.g
+  const pesoBolsa = elegida ? (unidad.balines ? `${elegida.g}*${cantidad}` : elegida.g) : undefined
+  const precioElegido = elegida ? elegida.precio * (unidad.balines ? cantidad : 1) : 0
   const g = GUIAS[cat] ?? GUIA_GENERAL
   const ruta = [
     { t: 'Inicio', href: '#top' },
@@ -230,9 +232,27 @@ export default function Producto({ cat, id }) {
                   </li>
                 ))}
               </ul>
+              {unidad.balines && (
+                <div className="pp-cant">
+                  <p className="pp-pesos-t" id="pp-cant-t">
+                    ¿Cuántos balines?
+                  </p>
+                  <div className="pp-cant-ctl" role="group" aria-labelledby="pp-cant-t">
+                    <button type="button" aria-label="Un balín menos" disabled={cantidad <= 1} onClick={() => { setCantidad(cantidad - 1); setAgregada(false) }}>
+                      −
+                    </button>
+                    <output aria-live="polite">{cantidad}</output>
+                    <button type="button" aria-label="Un balín más" disabled={cantidad >= unidad.maxCantidad} onClick={() => { setCantidad(cantidad + 1); setAgregada(false) }}>
+                      +
+                    </button>
+                    <small>de 1 a {unidad.maxCantidad}</small>
+                  </div>
+                </div>
+              )}
               <p className="pp-precio" aria-live="polite">
-                <span>{unidad.etiqueta(elegida.g)}</span> {formatoPrecio(elegida.precio)}
+                <span>{unidad.etiqueta(elegida.g)}{unidad.balines ? ` · ${cantidad} ${cantidad === 1 ? 'balín' : 'balines'}` : ''}</span> {formatoPrecio(precioElegido)}
               </p>
+              {unidad.balines && cantidad > 1 && <p className="pp-unit">{formatoPrecio(elegida.precio)} cada balín</p>}
             </div>
           )}
 

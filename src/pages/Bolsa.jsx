@@ -16,7 +16,7 @@ const VACIO = { nombre: '', telefono: '', ciudad: '', direccion: '', transportad
 
 export default function Bolsa() {
   const { whatsapp, porCat } = useCatalogo()
-  const pesoDe = (p) => (p.gramos ? unidadDe({ id: p.cat, nombre: porCat[p.cat]?.nombre }).etiqueta(p.gramos) : '')
+  const pesoDe = (p) => (p.gramos ? [unidadDe({ id: p.cat, nombre: porCat[p.cat]?.nombre }).etiqueta(p.gramos), p.balines ? `${p.balines} ${p.balines === 1 ? 'balín' : 'balines'}` : ''].filter(Boolean).join(', ') : '')
   const [f, setF] = useState(VACIO)
   const [errores, setErrores] = useState({})
   const [enviado, setEnviado] = useState(false)

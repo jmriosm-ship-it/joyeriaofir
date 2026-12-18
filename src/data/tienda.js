@@ -114,13 +114,15 @@ export const unidadDe = (cat) => {
     return {
       balines: true,
       max: 12,
-      elige: 'Elige los balines',
-      titulo: 'Balines y precios (manillas)',
-      campo: 'Balines',
+      maxCantidad: 14,
+      elige: 'Elige el número de balín',
+      titulo: 'Números de balín y precios (manillas)',
+      campo: 'Número de balín',
+      precioCampo: 'Precio por balín (COP)',
       ejemplo: 'Ej. 8',
-      crear: 'Crear de 1 a 12 balines',
+      crear: 'Crear números del 1 al 12',
       decimal: false,
-      etiqueta: (n) => `${n} ${Number(n) === 1 ? 'balín' : 'balines'}`,
+      etiqueta: (n) => `Nº ${n}`,
     }
   }
   return {

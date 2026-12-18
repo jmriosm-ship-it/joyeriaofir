@@ -13,13 +13,16 @@ export function useBolsaPiezas() {
       lineas
         .map((l) => {
           const [cat, resto] = l.k.split('/')
-          const [id, g] = (resto ?? '').split('@')
+          const [id, opcion] = (resto ?? '').split('@')
+          const [g, b] = (opcion ?? '').split('*')
           const item = porCat[cat]?.items.find((x) => x.id === id)
           if (!item) return null
-          // si la pieza se vende por peso, el precio sale de la tabla de pesos
+          // si la pieza se vende por peso o por número de balín, el precio sale de la tabla
           const peso = g ? variantesDe(item).find((v) => String(v.g) === g) : null
           if (g && !peso) return null
-          return { ...l, cat, item, gramos: peso?.g ?? null, precio: peso ? peso.precio : item.precio }
+          const balines = b ? Math.min(Math.max(parseInt(b, 10) || 1, 1), 14) : null
+          const precio = peso ? peso.precio * (balines ?? 1) : item.precio
+          return { ...l, cat, item, gramos: peso?.g ?? null, balines, precio }
         })
         .filter(Boolean),
     [lineas, porCat],
