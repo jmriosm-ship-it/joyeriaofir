@@ -796,6 +796,7 @@
   mix-blend-mode: multiply;
   filter: brightness(1.07) contrast(1.12) drop-shadow(0 26px 22px rgba(90, 64, 18, 0.22));
   scale: 1.12;
+  translate: 0 28%;
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
   mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
   animation: pr-float 7s ease-in-out 1.2s infinite;

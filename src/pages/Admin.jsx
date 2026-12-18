@@ -5,8 +5,8 @@ import { Doble } from './comunes.jsx'
 import {
   MODO,
   borrarProducto,
-  etiquetaGramos,
   textoPrecio,
+  unidadDe,
   variantesDe,
   vendePorGramos,
   guardarCategorias,
@@ -100,8 +100,8 @@ function Productos({ t }) {
       const filas = d.variantes.filter((v) => Number(v.precio) > 0)
       const g = filas.map((v) => Number(String(v.g).replace(',', '.')))
       const mal = filas.findIndex((v, i) => !(g[i] > 0) || !(Number(v.precio) > 0))
-      if (mal >= 0) return setMsg({ tipo: 'error', t: `En «Pesos y precios» la fila ${mal + 1} tiene precio pero no gramos.` })
-      if (new Set(g).size !== g.length) return setMsg({ tipo: 'error', t: 'En «Pesos y precios» hay un peso repetido.' })
+      if (mal >= 0) return setMsg({ tipo: 'error', t: `En «${unidad.titulo.split(' (')[0]}» la fila ${mal + 1} tiene precio pero no ${unidad.campo.toLowerCase()}.` })
+      if (new Set(g).size !== g.length) return setMsg({ tipo: 'error', t: `En «${unidad.titulo.split(' (')[0]}» hay un valor repetido.` })
       variantes = filas.map((v, i) => ({ g: g[i], precio: Number(v.precio) })).sort((a, b) => a.g - b.g)
     }
     setOcupado(true)
@@ -133,6 +133,7 @@ function Productos({ t }) {
   const lista = productos.filter((p) => p.nombre.toLowerCase().includes(q.toLowerCase()))
   const tipos = [...new Set(productos.filter((p) => p.categoria === d?.categoria).map((p) => p.tipo).filter(Boolean))]
   const cat = categorias.find((c) => c.id === d?.categoria)
+  const unidad = unidadDe(cat)
 
   return (
     <div className={`adm-work ${d ? 'is-editando' : ''}`}>
@@ -245,15 +246,15 @@ function Productos({ t }) {
 
             {vendePorGramos(cat) && (
             <section className="adm-sec">
-              <h4>Pesos y precios (si se vende por gramos)</h4>
+              <h4>{unidad.titulo}</h4>
               <p className="adm-nota">
-                Agrega cada peso con su precio. En la página el cliente elige el peso y ve ese precio; en la bolsa y en el pedido sale el precio del peso que eligió. Los pesos sin precio no se guardan. Si agregas pesos, el campo «Precio» de arriba ya no se usa.
+                {unidad.balines ? 'Agrega cada cantidad de balines con su precio (por ejemplo, 8 balines = $120.000). ' : 'Agrega cada peso con su precio. '}En la página el cliente elige y ve ese precio; en la bolsa y en el pedido sale el precio de lo que eligió. Lo que dejes sin precio no se guarda. Si agregas opciones, el campo «Precio» de arriba ya no se usa.
               </p>
               {(d.variantes ?? []).map((v, i) => (
                 <div className="adm-var" key={i}>
                   <label className="adm-f">
-                    <span>Gramos</span>
-                    <input className="adm-in" inputMode="decimal" placeholder="Ej. 3" value={v.g ?? ''} onChange={(e) => cambia('variantes', d.variantes.map((x, j) => (j === i ? { ...x, g: e.target.value.replace(/[^\d.,]/g, '') } : x)))} />
+                    <span>{unidad.campo}</span>
+                    <input className="adm-in" inputMode={unidad.decimal ? 'decimal' : 'numeric'} placeholder={unidad.ejemplo} value={v.g ?? ''} onChange={(e) => cambia('variantes', d.variantes.map((x, j) => (j === i ? { ...x, g: e.target.value.replace(unidad.decimal ? /[^\d.,]/g : /\D/g, '') } : x)))} />
                   </label>
                   <label className="adm-f">
                     <span>Precio (COP)</span>
@@ -272,20 +273,20 @@ function Productos({ t }) {
               ))}
               <div className="adm-var-acc">
                 <button type="button" className="adm-btn is-claro" onClick={() => cambia('variantes', [...(d.variantes ?? []), { g: '', precio: null }])}>
-                  + Agregar peso
+                  {unidad.balines ? '+ Agregar cantidad' : '+ Agregar peso'}
                 </button>
                 <button
                   type="button"
                   className="adm-btn is-claro"
                   onClick={() => {
                     const hay = new Set((d.variantes ?? []).map((v) => Number(String(v.g).replace(',', '.'))))
-                    const nuevas = Array.from({ length: 10 }, (_, k) => k + 1).filter((g) => !hay.has(g)).map((g) => ({ g: String(g), precio: null }))
+                    const nuevas = Array.from({ length: unidad.max }, (_, k) => k + 1).filter((g) => !hay.has(g)).map((g) => ({ g: String(g), precio: null }))
                     cambia('variantes', [...(d.variantes ?? []), ...nuevas].sort((a, b) => Number(String(a.g).replace(',', '.')) - Number(String(b.g).replace(',', '.'))))
                   }}
                 >
-                  Crear de 1 a 10 g
+                  {unidad.crear}
                 </button>
-                {variantesDe(d).length > 0 && <small className="adm-nota">{variantesDe(d).map((v) => etiquetaGramos(v.g)).join(' · ')}</small>}
+                {variantesDe(d).length > 0 && <small className="adm-nota">{variantesDe(d).map((v) => unidad.etiqueta(v.g)).join(' · ')}</small>}
               </div>
             </section>
             )}

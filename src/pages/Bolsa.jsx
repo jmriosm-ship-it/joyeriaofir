@@ -4,7 +4,7 @@ import '../components/proposals/categoria.css'
 import './paginas.css'
 import './bolsa.css'
 import { PAGOS, TRANSPORTADORAS } from '../config/site.js'
-import { etiquetaGramos, formatoPrecio, useCatalogo } from '../data/tienda.js'
+import { formatoPrecio, unidadDe, useCatalogo } from '../data/tienda.js'
 import { cambiarLinea, quitarDeBolsa, vaciarBolsa } from '../data/bolsa.js'
 import { useBolsaPiezas } from '../data/bolsaPiezas.js'
 import { Migas, Vista } from './comunes.jsx'
@@ -15,7 +15,8 @@ const logoDe = (carpeta, id) => Object.entries(LOGOS).find(([ruta]) => ruta.incl
 const VACIO = { nombre: '', telefono: '', ciudad: '', direccion: '', transportadora: '', pago: '', notas: '' }
 
 export default function Bolsa() {
-  const { whatsapp } = useCatalogo()
+  const { whatsapp, porCat } = useCatalogo()
+  const pesoDe = (p) => (p.gramos ? unidadDe({ id: p.cat, nombre: porCat[p.cat]?.nombre }).etiqueta(p.gramos) : '')
   const [f, setF] = useState(VACIO)
   const [errores, setErrores] = useState({})
   const [enviado, setEnviado] = useState(false)
@@ -56,7 +57,7 @@ export default function Bolsa() {
     const lista = piezas
       .map((p, i) => {
         const precio = p.precio ? formatoPrecio(p.precio * p.n) : 'precio por confirmar'
-        return `${i + 1}. ${p.item.nombre} (${[p.item.metal, p.gramos ? etiquetaGramos(p.gramos) : ''].filter(Boolean).join(', ')}) x${p.n} — ${precio}${p.nota.trim() ? `\n   Nota: ${p.nota.trim()}` : ''}`
+        return `${i + 1}. ${p.item.nombre} (${[p.item.metal, pesoDe(p)].filter(Boolean).join(', ')}) x${p.n} — ${precio}${p.nota.trim() ? `\n   Nota: ${p.nota.trim()}` : ''}`
       })
       .join('\n')
     const texto = [
@@ -126,7 +127,7 @@ export default function Bolsa() {
                   <a className="bl-name display" href={`#/${p.cat}/${p.item.id}`}>
                     {p.item.nombre}
                   </a>
-                  <p className="bl-meta">{[p.item.tipo, p.item.metal, p.gramos ? etiquetaGramos(p.gramos) : ''].filter(Boolean).join(' · ')}</p>
+                  <p className="bl-meta">{[p.item.tipo, p.item.metal, pesoDe(p)].filter(Boolean).join(' · ')}</p>
                   <div className="bl-qty" role="group" aria-label={`Cantidad de ${p.item.nombre}`}>
                     <button type="button" aria-label="Menos" onClick={() => (p.n > 1 ? cambiarLinea(p.k, { n: p.n - 1 }) : quitarDeBolsa(p.k))}>
                       −

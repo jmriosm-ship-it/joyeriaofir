@@ -5,7 +5,7 @@ import '../components/proposals/categoria.css'
 import './paginas.css'
 import useInView from '../hooks/useInView.js'
 import { SERVICIOS } from '../data/catalog.js'
-import { etiquetaGramos, formatoPrecio, useCatalogo, variantesDe } from '../data/tienda.js'
+import { formatoPrecio, unidadDe, useCatalogo, variantesDe } from '../data/tienda.js'
 import { Corazon } from '../components/ui/Paneles.jsx'
 import { agregarABolsa, enBolsa } from '../data/bolsa.js'
 import { Doble, Migas, Vista } from './comunes.jsx'
@@ -158,6 +158,7 @@ export default function Producto({ cat, id }) {
   const a = data.items[i]
   const med = data.medida
   const variantes = variantesDe(a)
+  const unidad = unidadDe({ id: cat, nombre: data.nombre })
   const elegida = variantes.find((v) => v.g === gramos) ?? variantes[0] ?? null
   const pesoBolsa = elegida?.g
   const g = GUIAS[cat] ?? GUIA_GENERAL
@@ -209,7 +210,7 @@ export default function Producto({ cat, id }) {
           {variantes.length > 0 && (
             <div className="pp-pesos">
               <p className="pp-pesos-t" id="pp-pesos-t">
-                Elige el peso
+                {unidad.elige}
               </p>
               <ul role="radiogroup" aria-labelledby="pp-pesos-t">
                 {variantes.map((v) => (
@@ -224,13 +225,13 @@ export default function Producto({ cat, id }) {
                         setAgregada(false)
                       }}
                     >
-                      {etiquetaGramos(v.g)}
+                      {unidad.etiqueta(v.g)}
                     </button>
                   </li>
                 ))}
               </ul>
               <p className="pp-precio" aria-live="polite">
-                <span>{etiquetaGramos(elegida.g)}</span> {formatoPrecio(elegida.precio)}
+                <span>{unidad.etiqueta(elegida.g)}</span> {formatoPrecio(elegida.precio)}
               </p>
             </div>
           )}

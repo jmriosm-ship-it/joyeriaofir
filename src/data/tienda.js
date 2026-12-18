@@ -107,6 +107,34 @@ export const variantesDe = (p) =>
 // Los relojes no se venden por gramos; el resto (anillos, collares, aretes...) sí
 export const vendePorGramos = (cat) => !/reloj/i.test(`${cat?.id ?? ''} ${cat?.nombre ?? ''}`)
 export const etiquetaGramos = (g) => `${String(g).replace('.', ',')} g`
+
+// Qué se elige en cada categoría: las manillas se venden por balines (1 a 12); lo demás, por gramos
+export const unidadDe = (cat) => {
+  if (/manilla/i.test(`${cat?.id ?? ''} ${cat?.nombre ?? ''}`)) {
+    return {
+      balines: true,
+      max: 12,
+      elige: 'Elige los balines',
+      titulo: 'Balines y precios (manillas)',
+      campo: 'Balines',
+      ejemplo: 'Ej. 8',
+      crear: 'Crear de 1 a 12 balines',
+      decimal: false,
+      etiqueta: (n) => `${n} ${Number(n) === 1 ? 'balín' : 'balines'}`,
+    }
+  }
+  return {
+    balines: false,
+    max: 10,
+    elige: 'Elige el peso',
+    titulo: 'Pesos y precios (si se vende por gramos)',
+    campo: 'Gramos',
+    ejemplo: 'Ej. 3',
+    crear: 'Crear de 1 a 10 g',
+    decimal: true,
+    etiqueta: etiquetaGramos,
+  }
+}
 // Lo que se ve en tarjetas y listas: el precio, o "Desde $X" si tiene pesos
 export const textoPrecio = (p) => {
   const v = variantesDe(p)
